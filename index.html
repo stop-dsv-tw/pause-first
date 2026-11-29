@@ -126,8 +126,12 @@
   @keyframes tpulse{0%,100%{opacity:1}50%{opacity:.4}}
 
   .flash{position:absolute;inset:0;z-index:35;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;pointer-events:none;opacity:0;padding:30px;text-align:center;}
-  .flash.show{animation:fl 1.7s ease forwards;}
-  @keyframes fl{0%{opacity:0;}14%{opacity:1;}82%{opacity:1;}100%{opacity:0;}}
+  .flash.show{animation:fl 3.1s ease forwards;pointer-events:auto;cursor:pointer;}
+  @keyframes fl{0%{opacity:0;}4%{opacity:1;}90%{opacity:1;}100%{opacity:0;}}
+  @media (prefers-reduced-motion: reduce){
+    .flash.show{animation:none;opacity:1;}
+    .timerwarn{animation:none;}
+  }
   .flash .ic{font-size:34px;}
   .flash .tx{font-size:15px;font-weight:700;line-height:1.55;}
   .flash.safe{background:rgba(0,0,0,.82);} .flash.safe .tx{color:var(--safe);}
@@ -246,7 +250,7 @@
     <div class="tray" id="tray" style="display:none;"><div class="pr" id="pr">你會怎麼回？</div></div>
   </div>
 
-  <div class="flash" id="flash"></div>
+  <div class="flash" id="flash" aria-live="polite"></div>
   <div class="debrief" id="debrief"><div class="dbinner" id="debriefBody"></div></div>
 
 </div>
@@ -422,8 +426,8 @@ function renderMenu(){
 
 /* ---- 引擎 ---- */
 const chat=document.getElementById('chat'),msgs=document.getElementById('msgs'),tray=document.getElementById('tray'),pr=document.getElementById('pr'),flash=document.getElementById('flash'),debrief=document.getElementById('debrief'),debriefBody=document.getElementById('debriefBody'),whoEl=document.getElementById('who'),avEl=document.getElementById('av'),relEl=document.getElementById('rel');
-function startLevel(id){curLevel=activeSet.levels.find(l=>l.id===id);picks=[];lastMood=null;whoEl.textContent=curLevel.who;avEl.textContent=curLevel.av;relEl.textContent=curLevel.rel;msgs.innerHTML='';tray.style.display='none';debrief.classList.remove('show');menu.classList.remove('active');chat.classList.add('active');runBeats(0);}
-function quitToMenu(){chat.classList.remove('active');menu.classList.add('active');debrief.classList.remove('show');renderMenu();}
+function startLevel(id){endFeedback(false);curLevel=activeSet.levels.find(l=>l.id===id);picks=[];lastMood=null;whoEl.textContent=curLevel.who;avEl.textContent=curLevel.av;relEl.textContent=curLevel.rel;msgs.innerHTML='';tray.style.display='none';debrief.classList.remove('show');menu.classList.remove('active');chat.classList.add('active');runBeats(0);}
+function quitToMenu(){endFeedback(false);chat.classList.remove('active');menu.classList.add('active');debrief.classList.remove('show');renderMenu();}
 function sd(){msgs.scrollTop=msgs.scrollHeight;}
 function addThem(t){return new Promise(r=>{const x=document.createElement('div');x.className='row them';x.innerHTML=`<div class="bubble">${t}</div>`;msgs.appendChild(x);sd();r();});}
 function addMe(t){return new Promise(r=>{const x=document.createElement('div');x.className='row me';x.innerHTML=`<div class="bubble">${t}</div>`;msgs.appendChild(x);sd();r();});}
@@ -464,8 +468,7 @@ async function afterPick(op,i){
   tray.style.display='none';
   await addMe(op.label.replace(/（.*?）/,''));
   picks.push({v:op.v,w:op.w,label:op.label});
-  fb(op.v);
-  await wait(1500);
+  if(!await fb(op.v))return;
   if(op.react){await typing(tt(op.react));await addThem(op.react);await wait(450);}
   lastMood=moodFrom(op.v);
   runBeats(i+1);
@@ -486,15 +489,63 @@ function showTimed(d,i){
   let picked=false;const dur=d.seconds*1000,t0=Date.now();
   const iv=setInterval(()=>{const left=Math.max(0,1-(Date.now()-t0)/dur);fill.style.width=(left*100)+'%';if(left<=0){clearInterval(iv);if(!picked){picked=true;to();}}},80);
   function cleanup(){clearInterval(iv);[...tray.querySelectorAll('.timerbar,.timerwarn')].forEach(c=>c.remove());}
-  async function to(){tray.style.display='none';cleanup();addInner(d.timeout.msg);await wait(1400);picks.push({v:d.timeout.v,w:d.timeout.w,label:'（猶豫太久，被推著做了）'});fb(d.timeout.v,true);await wait(1600);lastMood='soft';runBeats(i+1);}
+  async function to(){tray.style.display='none';cleanup();addInner(d.timeout.msg);await wait(1400);picks.push({v:d.timeout.v,w:d.timeout.w,label:'（猶豫太久，被推著做了）'});if(!await fb(d.timeout.v,true))return;lastMood='soft';runBeats(i+1);}
   buildChoices(shuffle(d.options),(op)=>{if(picked)return;picked=true;cleanup();afterPick(op,i);});
   requestAnimationFrame(()=>requestAnimationFrame(sd));
 }
+var feedbackWait=null;
+var FEEDBACK_MS=3100;
+function endFeedback(advance){
+  var w=feedbackWait;
+  flash.classList.remove('show');
+  flash.onclick=null;
+  if(!w)return;
+  feedbackWait=null;
+  clearTimeout(w.timer);
+  document.removeEventListener('keydown',w.onKey,true);
+  document.removeEventListener('click',w.onClick,true);
+  flash.removeEventListener('animationend',w.onAnim);
+  w.resolve(!!advance);
+}
+function presentFeedback(className,html){
+  endFeedback(false);
+  flash.className=className;
+  flash.innerHTML=html;
+  return new Promise(function(resolve){
+    var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var w={resolve:resolve};
+    function finish(advance){
+      if(feedbackWait!==w)return;
+      endFeedback(advance);
+    }
+    w.onKey=function(e){
+      if(e.key!=='Enter'&&e.key!==' '&&e.key!=='Spacebar')return;
+      var t=e.target;
+      if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable)&&t.offsetParent!==null)return;
+      e.preventDefault();
+      e.stopPropagation();
+      finish(true);
+    };
+    w.onClick=function(e){
+      e.preventDefault();
+      e.stopPropagation();
+      finish(true);
+    };
+    w.onAnim=function(e){
+      if(e.target!==flash||e.animationName!=='fl')return;
+      finish(true);
+    };
+    feedbackWait=w;
+    document.addEventListener('keydown',w.onKey,true);
+    document.addEventListener('click',w.onClick,true);
+    if(!reduce) flash.addEventListener('animationend',w.onAnim);
+    w.timer=setTimeout(function(){finish(true);}, reduce?FEEDBACK_MS:FEEDBACK_MS+500);
+  });
+}
 function fb(v,isTimeout){
-  if(v==='held'){flash.className='flash safe show';flash.innerHTML=`<div class="ic">✋</div><div class="tx">你踩住了煞車。<br>最衝動的那一刻能停，最難。</div>`;}
-  else if(v==='soft'){flash.className='flash soft show';flash.innerHTML=`<div class="ic">💭</div><div class="tx">猶豫＝半隻腳已經踏進去了。<br>他要的就是你「還在想」。</div>`;}
-  else{flash.className='flash bad show';flash.innerHTML=`<div class="ic">${isTimeout?'⏱️':'🎣'}</div><div class="tx">${isTimeout?'來不及想，手先動了——<br>這正是他算準的。':'你照做了…<br>這一刻，正是他要的。'}</div>`;}
-  setTimeout(()=>flash.classList.remove('show'),1600);
+  if(v==='held') return presentFeedback('flash safe show',`<div class="ic">✋</div><div class="tx">你踩住了煞車。<br>最衝動的那一刻能停，最難。</div>`);
+  if(v==='soft') return presentFeedback('flash soft show',`<div class="ic">💭</div><div class="tx">猶豫＝半隻腳已經踏進去了。<br>他要的就是你「還在想」。</div>`);
+  return presentFeedback('flash bad show',`<div class="ic">${isTimeout?'⏱️':'🎣'}</div><div class="tx">${isTimeout?'來不及想，手先動了——<br>這正是他算準的。':'你照做了…<br>這一刻，正是他要的。'}</div>`);
 }
 
 function analyze(arr){
