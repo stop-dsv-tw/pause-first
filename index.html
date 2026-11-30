@@ -208,6 +208,11 @@
           <button class="opt" data-role="老師"><span class="ic">🧑‍🏫</span><span class="lb">老師</span></button>
           <button class="opt" data-role="其他"><span class="ic">👤</span><span class="lb">其他</span></button>
         </div>
+        <div class="gq">使用情境</div>
+        <div class="opts" id="modeOpts">
+          <button class="opt" data-mode="prevent"><span class="ic">📣</span><span class="lb">預防宣導</span></button>
+          <button class="opt" data-mode="review"><span class="ic">🔁</span><span class="lb">事後回顧</span></button>
+        </div>
         <div class="gq">單位（選填）</div>
         <input type="text" id="unitInput" class="gateinput" placeholder="例如：○○單位" autocomplete="off">
       </div>
@@ -220,10 +225,12 @@
   <div id="cover" style="display:none;">
     <div class="cover">
       <div class="kick">別 衝 動</div>
+      <div id="coverText">
       <h1>她主動找你，<br><span class="em">不是你帥。</span></h1>
       <p class="lede">一個正妹突然敲你、誇你、約你視訊。</p>
       <p class="lede">當下你只想到「賺到了」，<br>沒想到——<b>這整局都是設計好的。</b></p>
       <p class="lede" style="margin-top:14px;"><b>看你能不能在衝動之前，<br>踩住那個煞車。</b></p>
+      </div>
     </div>
     <div class="selblock">
       <div class="q">你現在是</div>
@@ -238,7 +245,7 @@
   <!-- 選單 -->
   <div class="applist" id="menu">
     <div class="listhead"><h2>訊息</h2><div class="who" id="profileLabel"></div><button class="chg" onclick="backToSelect()">切換</button></div>
-    <div class="listnote">這種詐騙不是因為你笨。它就是設計成<b>快、急、讓你來不及想</b>——趁你衝動、趁你不好意思、趁你怕。<br>看你能不能每一關都<b>踩住煞車</b>。</div>
+    <div class="listnote" id="listNote">這種詐騙不是因為你笨。它就是設計成<b>快、急、讓你來不及想</b>——趁你衝動、趁你不好意思、趁你怕。<br>看你能不能每一關都<b>踩住煞車</b>。</div>
     <div id="chatlist"></div>
     <div class="foot">情境取材自實務案件型態並加以改編、虛構，僅供辨識與討論教育，不含露骨內容，不代表任何特定個案。<br>© 2026 張博鈞 · CC BY-NC 4.0 ｜ 本工具為個人製作，不代表任何機關立場。</div>
   </div>
@@ -391,8 +398,16 @@ levels:[
 
 /* ---- 安全頁 → 封面 ---- */
 const gate=document.getElementById('gate'),gateBtn=document.getElementById('gateBtn'),roleOpts=document.getElementById('roleOpts'),unitInput=document.getElementById('unitInput');
-roleOpts.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{roleOpts.querySelectorAll('.opt').forEach(x=>x.classList.remove('on'));b.classList.add('on');session.role=b.dataset.role;gateBtn.classList.toggle('ready',!!session.role);});
-gateBtn.onclick=()=>{if(!session.role)return;session.unit=unitInput.value.trim();store.session={role:session.role,unit:session.unit,at:new Date().toISOString()};saveStore(store);gate.style.display='none';cover.style.display='flex';};
+roleOpts.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{roleOpts.querySelectorAll('.opt').forEach(x=>x.classList.remove('on'));b.classList.add('on');session.role=b.dataset.role;gateChk();});
+const modeOpts=document.getElementById('modeOpts');
+function gateChk(){gateBtn.classList.toggle('ready',!!(session.role&&session.mode));}
+modeOpts.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{modeOpts.querySelectorAll('.opt').forEach(x=>x.classList.remove('on'));b.classList.add('on');session.mode=b.dataset.mode;gateChk();});
+function applyMode(){
+  if(session.mode!=='review')return;
+  document.getElementById('coverText').innerHTML='<h1>那時候，<br><span class="em">發生了什麼？</span></h1><p class="lede">這種事，通常不是一下子發生的。</p><p class="lede">我們一起慢慢看，每一步是怎麼把你推著做的。</p><p class="lede" style="margin-top:14px;"><b>不管你那時候怎麼選，<br>錯的都不是你。</b></p>';
+  document.getElementById('listNote').innerHTML='這裡不是考試，沒有人會因為選了什麼被罵。<br>你可以選<b>你那時候真的會怎麼做</b>，也可以選<b>你現在會怎麼做</b>。<br>我們一起看看，這種事是怎麼一步一步發生的。';
+}
+gateBtn.onclick=()=>{if(!(session.role&&session.mode))return;session.unit=unitInput.value.trim();store.session={role:session.role,unit:session.unit,mode:session.mode,at:new Date().toISOString()};saveStore(store);applyMode();gate.style.display='none';cover.style.display='flex';};
 
 const ageOpts=document.getElementById('ageOpts'),startBtn=document.getElementById('startBtn');
 ageOpts.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{ageOpts.querySelectorAll('.opt').forEach(x=>x.classList.remove('on'));b.classList.add('on');profile.age=b.dataset.age;startBtn.classList.toggle('ready',!!profile.age);});
@@ -543,7 +558,7 @@ function presentFeedback(className,html){
   });
 }
 function fb(v,isTimeout){
-  if(v==='held') return presentFeedback('flash safe show',`<div class="ic">✋</div><div class="tx">你踩住了煞車。<br>最衝動的那一刻能停，最難。</div>`);
+  if(v==='held') return presentFeedback('flash safe show',`<div class="ic">✋</div><div class="tx">${session.mode==='review'?'這一步，你踩住了。':'你踩住了煞車。<br>最衝動的那一刻能停，最難。'}</div>`);
   if(v==='soft') return presentFeedback('flash soft show',`<div class="ic">💭</div><div class="tx">猶豫＝半隻腳已經踏進去了。<br>他要的就是你「還在想」。</div>`);
   return presentFeedback('flash bad show',`<div class="ic">${isTimeout?'⏱️':'🎣'}</div><div class="tx">${isTimeout?'來不及想，手先動了——<br>這正是他算準的。':'你照做了…<br>這一刻，正是他要的。'}</div>`);
 }
@@ -587,7 +602,7 @@ function showSummary(){
 }
 function showResults(){
   const lv=activeSet.levels;const sess=store.session||{};
-  const sessLine=(sess.role||sess.unit)?`<div style="font-size:12px;color:#8e8e93;margin-bottom:14px;">使用者：${sess.role||'—'}${sess.unit?'｜'+sess.unit:''}</div>`:'';
+  const sessLine=(sess.role||sess.unit)?`<div style="font-size:12px;color:#8e8e93;margin-bottom:14px;">使用者：${sess.role||'—'}${sess.unit?'｜'+sess.unit:''}${sess.mode?'｜'+(sess.mode==='review'?'事後回顧':'預防宣導'):''}</div>`:'';
   let html=`<h2>第一次作答紀錄</h2><div class="sub">這是對方<b style="color:#fff">第一次自己選</b>的答案，重玩不會蓋掉。給陪伴的大人事後回顧用。</div>${sessLine}`;
   lv.forEach(L=>{const first=store.first&&store.first[L.id];if(!first)return;const heldN=first.filter(p=>p.v==='held').length;html+=`<div class="rvlevel"><div class="rvhead">${L.title}<span class="rvscore">${heldN}/${first.length} 踩住</span></div>`;first.forEach((p,idx)=>{const st=L.stages[idx]||{};const tag=p.v==='held'?'<span class="rvtag held">踩住</span>':p.v==='slip'?'<span class="rvtag slip">栽了</span>':'<span class="rvtag grey">差點</span>';html+=`<div class="rvrow"><div class="rvq">${st.t?('〔'+st.t+'〕'):''}${st.q||''}</div><div class="rvans">${tag}<span class="rvlabel">「${p.label}」</span></div></div>`;});html+=`</div>`;});
   html+=`<div class="help">回顧時建議的問法：不是「你為什麼選這個」，而是<b>「當下那幾秒，你腦子裡在想什麼？」</b>——讓他說，不要急著糾正。</div><button class="btn ghost" onclick="quitToMenu()">回訊息列表</button>`;
