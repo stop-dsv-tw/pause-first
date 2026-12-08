@@ -197,6 +197,12 @@
   .fbv b{color:#fff;}
   .fbrow.now .fbv{color:var(--safe);}
   .fbic{margin-right:4px;}
+  .fbtrick{font-size:15px;line-height:1.5;color:#e5e5ea;padding:4px 0 8px;}
+  .fbtrick b{color:#fff;}
+  .fbwhybtn{background:none;border:1px solid #3a3a3c;color:#c7c7cc;border-radius:14px;padding:4px 11px;font-size:12px;font-family:inherit;cursor:pointer;margin-bottom:8px;}
+  .fbwhy{display:none;font-size:13px;color:#c7c7cc;line-height:1.6;margin:0 0 8px;}
+  .fbcard.open .fbwhy{display:block;}
+  .fbcard.open .fbwhybtn{display:none;}
   .fbtap{text-align:center;font-size:11px;color:#6c6c70;margin-top:8px;}
   /* 揭曉、圖鑑、求助練習 */
   .reveal{margin-bottom:18px;}
@@ -293,7 +299,7 @@
   <!-- 選單 -->
   <div class="applist" id="menu">
     <div class="listhead"><h2>訊息</h2><div class="who" id="profileLabel"></div><button class="chg" onclick="backToSelect()">切換</button></div>
-    <div class="listnote" id="listNote">這種詐騙不是因為你笨。它就是設計成<b>快、急、讓你來不及想</b>——趁你衝動、趁你不好意思、趁你怕。<br>每一關結束都會<b>揭曉對方用了哪幾招</b>，收集進招數圖鑑。<br>就算選了跟著走，<b>也還有回頭的機會</b>。</div>
+    <div class="listnote" id="listNote">這種局設計成<b>快、急、讓你來不及想</b>。<br>每關結束<b>揭曉對方的招</b>，收進招數圖鑑。</div>
     <div id="chatlist"></div>
     <div class="foot">情境取材自實務案件型態並加以改編、虛構，僅供辨識與討論教育，不含露骨內容，不代表任何特定個案。<br>© 2026 張博鈞 · CC BY-NC 4.0 ｜ 本工具為個人製作，不代表任何機關立場。</div>
   </div>
@@ -334,37 +340,37 @@ function saveResult(L,arr){
   saveStore(store);
 }
 
-const HELP='真的遇到了：<b>不要再傳、不要付錢、不要刪對話</b>（那是證據）。截圖蒐證 → 告訴信任的大人 → 撥 165（反詐騙）或 113。<b>就算已經傳了、付了，現在找人都還來得及。被騙不丟臉，你不用一個人扛。</b>';
+const HELP='真的遇到：<b>不再傳、不付錢、不刪對話</b>，截圖留證據。<b>傳了、付了，現在找人都還來得及。</b>';
 const CONSENT_LBL='聊 過 、 傳 過 、 答 應 過 ， 都 不 等 於 同 意';
 
 /* ---- 對方的招數（主詞是對方，不是你） ---- */
 const TRICKS={
-  flatter:{n:'灌迷湯',ic:'🍯',d:'秒誇你、說你很特別',why:'被誇會開心，很正常。他就是算準這點，先讓你飄起來，戒心自然放下。',now:'開心沒關係。開心，跟答應他接下來的要求，是兩回事。',take:'被狂誇的時候，<br>先問一句：<span class="hl">他圖我什麼？</span>'},
-  move:{n:'換地方',ic:'🚪',d:'急著加 LINE、拉去視訊',why:'換到一對一、沒人看得到的地方，他才好進行下一步。',now:'可以慢慢來。不想加、不想視訊，直接說不就好。',take:'認識沒多久就急著換地方，<br><span class="hl">急，就是怪的地方</span>。'},
-  mirror:{n:'先做給你看',ic:'🎭',d:'她先開鏡頭、先脫',why:'讓你覺得「她都這樣了，我跟著也沒差」。那常常是錄好的畫面，是劇本。',now:'不管她做了什麼，你都不欠她。關掉鏡頭、離開，隨時都可以。',take:'她先做給你看，<br>是要你跟著做——<span class="hl">那是劇本</span>。'},
-  dare:{n:'激將法',ic:'🔥',d:'「怕什麼」「你是不是不敢」',why:'怕被說孬，很多人就不好意思拒絕。他用的就是這個面子。',now:'不想就是不想，不用證明自己敢。敢喊停，才是自己作主。',take:'被說「不敢」的時候，<br><span class="hl">不用證明給他看</span>。'},
-  rush:{n:'催你快',ic:'⏱️',d:'倒數、趁現在、快點',why:'人一急就沒空想。他故意不給你時間，因為你一冷靜就會發現不對。',now:'被催的時候先停三秒。就算已經跟著做了一步，現在停下來也算數。',take:'被催「現在、馬上」，<br><span class="hl">先停三秒</span>。那就是你的煞車。'},
-  threat:{n:'恐嚇',ic:'😈',d:'「我錄影了，不聽話就發」',why:'嚇到的人會想趕快照做。「我錄影了」有時是側錄，甚至是假的，目的就是讓你慌。',now:'先別回、別付。截圖留證據，去找大人。拿影像威脅人是犯罪，錯的是他。',take:'被威脅的時候，<br><span class="hl">先停手，再找人</span>。'},
-  secret:{n:'叫你別說',ic:'🤫',d:'「敢跟別人講就發出去」',why:'他最怕你去找人。你一個人扛，他才能一直控制你。',now:'越是叫你別說，越要說。找大人，或找一個朋友陪你去說。',take:'越叫你別說，<br><span class="hl">越要找人說</span>。'},
-  more:{n:'付了還要',ic:'🔁',d:'收到錢又要「再一次」',why:'付了等於讓他知道你會付，他只會再要，不會停。',now:'就算已經付過，現在停也來得及。不再付、留證據、找人處理。',take:'付錢不會結束，只會開始。<br><span class="hl">現在停，都來得及</span>。'}
+  flatter:{n:'灌迷湯',ic:'🍯',d:'秒誇你、說你很特別',why:'被誇會開心，戒心就放下了。',now:'開心沒關係，但不用答應後面的要求。',take:'被狂誇的時候，<br>先問一句：<span class="hl">他圖我什麼？</span>'},
+  move:{n:'換地方',ic:'🚪',d:'急著加 LINE、拉去視訊',why:'一對一、沒人看到，他才好下手。',now:'不想加、不想視訊，直接說不。',take:'認識沒多久就急著換地方，<br><span class="hl">急，就是怪的地方</span>。'},
+  mirror:{n:'先做給你看',ic:'🎭',d:'她先開鏡頭、先脫',why:'讓你覺得「她都這樣了，我也沒差」。',now:'你不欠她什麼，隨時可以關掉。',take:'她先做給你看，<br>是要你跟著做——<span class="hl">那是劇本</span>。'},
+  dare:{n:'激將法',ic:'🔥',d:'「你是不是不敢」',why:'怕被說孬，就不好意思拒絕。',now:'不想就是不想，不用證明給他看。',take:'被說「不敢」的時候，<br><span class="hl">不用證明給他看</span>。'},
+  rush:{n:'催你快',ic:'⏱️',d:'倒數、快點、趁現在',why:'人一急就沒空想。',now:'先停三秒。做了一步，現在停也算數。',take:'被催「現在、馬上」，<br><span class="hl">先停三秒</span>。那就是你的煞車。'},
+  threat:{n:'恐嚇',ic:'😈',d:'「我錄影了，不聽話就發」',why:'人一慌就想趕快照做，「錄影」也可能是假的。',now:'先別回、別付，截圖後找大人。',take:'被威脅的時候，<br><span class="hl">先停手，再找人</span>。'},
+  secret:{n:'叫你別說',ic:'🤫',d:'「敢跟別人講就發」',why:'你一個人扛，他才控制得了你。',now:'越叫你別說，越要找人說。',take:'越叫你別說，<br><span class="hl">越要找人說</span>。'},
+  more:{n:'付了還要',ic:'🔁',d:'收到錢又要「再一次」',why:'付了他就知道你會付。',now:'付過也能停：不再付、留證據、找人。',take:'付錢不會結束，只會開始。<br><span class="hl">現在停，都來得及</span>。'}
 };
 const TRICK_ORDER=['flatter','move','mirror','dare','rush','threat','secret','more'];
 
 /* ---- 內容 ----
    選項 k：saw＝看穿這一招；mid＝有猶豫；went＝照對方的走。
    k 只用來決定「對方哪一招最有效」和要不要給回頭的機會，不拿來評價孩子。
-   back：照對方的走之後，再給一次回頭的機會。 */
+   back：選了照對方走的選項後，再給一次回頭的機會。 */
 function buildContent(age){
 const isJr=(age==='國中小');
-const moneyAct = isJr ? '幫他買遊戲點數卡、把序號給他' : '轉帳給他、去超商買點數代碼給他';
+const order = isJr ? '去買遊戲點數卡，序號拍給我' : '馬上轉帳給我，不然去超商買點數代碼';
 const pay = isJr ? '買點數' : '轉帳';
 return {
 levels:[
   {id:'v1',av:'😘',who:'小雨',rel:'剛配對',preview:'你長得好可愛，主動找你聊',
-   title:'天降正妹',sub:'陌生帳號主動搭訕',type:'這一關：她為什麼主動找你？',
+   title:'天降正妹',sub:'陌生帳號主動搭訕',type:'她為什麼主動找你？',
    tricks:['flatter','move'],
    takeaway:['正妹主動找你、狂誇你，','<span class="hl">不是你帥，是有人在放餌。</span>'],
-   consent:'聊得來、被誇得很開心、加了 LINE，<b>都不等於你同意視訊，也不等於同意之後的任何要求。</b>',
+   consent:'聊得來、加了 LINE，<b>都不等於同意視訊或後面的要求。</b>',
    beats:[
      {trick:'flatter',scene:[
        {sys:'你在交友軟體配對到「小雨」，正妹頭貼。她馬上敲你。'},
@@ -372,37 +378,36 @@ levels:[
        {me:'真假哈哈謝啦'},
        {them:'我很少主動敲人的耶，看到你忍不住'}
      ],decide:{options:[
-       {label:'真假？被正妹說可愛爽欸',k:'mid',react:'哈哈我說真的啦~',now:'被誇會爽很正常。爽歸爽，接下來她要什麼，你都可以慢慢想。'},
-       {label:'陌生人就誇成這樣，怪',k:'saw',react:'哎唷我就真心的嘛',now:'你看穿了。陌生人越誇越剛好，越值得多想一下。'},
-       {label:'你是不是對每個人都這樣講',k:'saw',react:'才沒有！就你特別',now:'你看穿了。用一句玩笑把話丟回去，就是在幫自己踩煞車。'}
+       {label:'真假？被正妹說可愛爽欸',k:'mid',react:'哈哈我說真的啦~',now:'爽很正常，後面她要什麼可以慢慢想。'},
+       {label:'陌生人就誇成這樣，怪',k:'saw',react:'哎唷我就真心的嘛'},
+       {label:'你是不是對每個人都這樣講',k:'saw',react:'才沒有！就你特別'}
      ]}},
      {trick:'move',scene:[
        {them:'我們別在這聊了，加 LINE 啦比較方便'},
        {them:'我等等想開視訊看你本人😚'}
      ],decide:{options:[
-       {label:'好啊加你（給 LINE）',k:'went',react:'乖~等等視訊喔',now:'加了也沒關係。加好友，不等於答應視訊。'},
-       {label:'才剛認識就要加 LINE、視訊？',k:'saw',react:'你很難搞欸',now:'你看穿了。被說「難搞」也沒關係，那是他急了。'},
-       {label:'視訊好像有點快…但她是正妹',k:'mid',react:'快點啦不要想太多',now:'你已經覺得「有點快」——相信這個感覺，可以直接說還不要。'}
+       {label:'好啊加你（給 LINE）',k:'went',react:'乖~等等視訊喔',now:'加好友，不等於答應視訊。'},
+       {label:'才剛認識就要加 LINE、視訊？',k:'saw',react:'你很難搞欸'},
+       {label:'視訊好像有點快…但她是正妹',k:'mid',react:'快點啦不要想太多',now:'覺得太快，就可以說還不要。'}
      ]},
      back:{scene:[
-       {sys:'你加了 LINE。不到一分鐘，視訊電話就打來了。'},
-       {them:'接一下嘛，我想看你本人😚'},
-       {inner:'加是加了…但這也太快了吧'}
+       {sys:'加了 LINE，視訊電話馬上打來。'},
+       {them:'接一下嘛😚'}
      ],options:[
-       {label:'先不要接，打字聊就好',k:'saw',react:'蛤～好啦',now:'這就是回頭。加了好友，還是可以不接視訊。'},
-       {label:'接起來看看',k:'went',react:'嗨～你本人更帥欸',now:'接了也能隨時掛掉。下一關會看到她接著怎麼做。'}
+       {label:'先不要接，打字聊就好',k:'saw',react:'蛤～好啦',now:'加了好友，還是可以不接。'},
+       {label:'接起來看看',k:'went',react:'嗨～你本人更帥欸',now:'接了也能隨時掛掉。'}
      ]}}
    ],
    stages:[
-     {step:'她先這樣',t:'秒誇你、說你特別',q:'「我很少主動敲人，看到你忍不住」',d:'一個陌生正妹，憑一張頭貼就「忍不住」找你、狂誇你——正常人不會這樣。這是在放餌，讓你飄飄然、卸下戒心。',truth:'越主動、越剛好、越誇你，越要小心。她圖的不是你。'},
-     {step:'接著',t:'急著換平台、約視訊',q:'「加 LINE 啦」「我想開視訊」',d:'認識幾分鐘就要加 LINE、開視訊，是要把你帶到一對一、沒人看得到的地方，好進行下一步。',truth:'真心認識一個人不會這麼急。急，是陷阱的味道。'}
+     {step:'她先這樣',t:'秒誇你、說你特別',q:'「看到你忍不住」',d:'陌生人憑一張頭貼就狂誇你，是在放餌。',truth:'越剛好、越誇你，越要小心。'},
+     {step:'接著',t:'急著換平台、約視訊',q:'「加 LINE 啦」「我想開視訊」',d:'把你帶到一對一、沒人看到的地方，好進行下一步。',truth:'真心認識一個人不會這麼急。'}
    ]},
 
   {id:'v2',av:'😏',who:'小雨',rel:'視訊中',preview:'我先開喔，你也開嘛',
-   title:'免費視訊',sub:'裸聊引誘 · 衝動的那幾秒',type:'這一關：她「先做給你看」是為什麼？',
+   title:'免費視訊',sub:'裸聊引誘 · 衝動的那幾秒',type:'她「先做給你看」是為什麼？',
    tricks:['mirror','dare','rush'],
    takeaway:['她先脫、先做給你看，','<span class="hl">是要你跟著做——那是劇本。</span>'],
-   consent:'開了鏡頭、聊得很嗨、她先做了什麼，<b>都不等於你同意被錄，也不等於你欠她什麼。</b>任何時候都可以關掉。',
+   consent:'開了鏡頭、她先做了什麼，<b>都不等於同意被錄，你也不欠她。</b>',
    beats:[
      {trick:'mirror',scene:[
        {sys:'你們開了視訊。聊不到幾句，她就有動作。'},
@@ -411,90 +416,88 @@ levels:[
        {inner:'靠，是真的正妹。心跳有點快'},
        {them:'你也開嘛，不要害羞~'}
      ],decide:{options:[
-       {label:'開啊，怕什麼（打開鏡頭）',k:'went',react:'這就對了嘛😘',now:'開了鏡頭也沒關係，接下來任何一步，你都還能停。'},
-       {label:'先不要，我們才剛認識',k:'saw',react:'哎唷你很無聊欸',now:'你看穿了。她先開，不代表你就要跟著開。'},
-       {label:'先看她要幹嘛',k:'mid',react:'快點啦~',now:'先觀察是好的。只要發現不對，隨時可以關掉。'}
+       {label:'開啊，怕什麼（打開鏡頭）',k:'went',react:'這就對了嘛😘',now:'開了也沒關係，下一步都還能停。'},
+       {label:'先不要，我們才剛認識',k:'saw',react:'哎唷你很無聊欸'},
+       {label:'先看她要幹嘛',k:'mid',react:'快點啦~',now:'發現不對，隨時可以關掉。'}
      ]},
      back:{trick:'dare',scene:[
-       {them:'你就只敢開臉喔？是不是不敢😏'},
-       {inner:'被說不敢，有點不爽'}
+       {them:'你就只敢開臉喔？是不是不敢😏'}
      ],options:[
-       {label:'不想就是不想（把鏡頭關掉）',k:'saw',react:'欸你很遜欸',now:'這就是回頭。被說遜也沒關係，那是她的招。'},
-       {label:'誰不敢啦',k:'went',react:'那就證明給我看啊~',now:'被激到很正常。就算接了話，下一步還是你決定。'}
+       {label:'不想就是不想（把鏡頭關掉）',k:'saw',react:'欸你很遜欸',now:'被說遜也沒關係，那是她的招。'},
+       {label:'誰不敢啦',k:'went',react:'那就證明給我看啊~',now:'被激到很正常，下一步還是你決定。'}
      ]}},
      {trick:'rush',scene:[
-       {them:'我跟你說，我這邊沒人，現在超自由的'},
+       {them:'我這邊沒人，現在超自由的'},
        {video:'她開始解開外套的扣子，鏡頭慢慢往下…「換你囉，快點」她說。'},
-       {inner:'腦袋有點當機。有個聲音說：反正沒人知道、機會難得'}
+       {inner:'反正沒人知道、機會難得…'}
      ],timed:{seconds:6,warn:'她在催… 快選',options:[
-       {label:'跟著做（脫、開給她看）',k:'went',react:'乖~繼續😏',now:'就算已經跟著做了，現在停下來也算數。'},
-       {label:'停，關掉鏡頭',k:'saw',react:'欸你幹嘛關掉！',now:'你看穿了。最急的那幾秒能停，最難。'},
-       {label:'猶豫…先把鏡頭遮一半',k:'mid',react:'別這樣嘛我都給你看了',now:'你已經在猶豫，那就是煞車在動。可以再往前一步：關掉。'}
-     ],timeoutNow:'時間到了，你還沒決定——這很正常，倒數本來就是要讓人來不及想。重點是：現在還能選。'},
+       {label:'跟著做（脫、開給她看）',k:'went',react:'乖~繼續😏',now:'做了也一樣，現在停下來算數。'},
+       {label:'停，關掉鏡頭',k:'saw',react:'欸你幹嘛關掉！'},
+       {label:'猶豫…先把鏡頭遮一半',k:'mid',react:'別這樣嘛我都給你看了',now:'猶豫就是煞車在動，可以直接關掉。'}
+     ],timeoutNow:'還沒決定很正常，倒數就是要你來不及想。'},
      back:{scene:[
-       {sys:'她還在鏡頭前催你。'},
-       {inner:'等一下。這整個也太順了吧，怪怪的'}
+       {inner:'等一下，這也太順了吧，怪怪的'}
      ],options:[
-       {label:'關掉視訊，先不聊了',k:'saw',react:'（她傳了一連串問號）',now:'這就是回頭。不管前面做了什麼，現在停下來都算數。'},
-       {label:'繼續',k:'went',react:'😏',now:'繼續了也不是終點。下一關會看到：就算對方翻臉，你還是有路可以走。'}
+       {label:'關掉視訊，先不聊了',k:'saw',react:'（她傳了一連串問號）',now:'前面做了什麼都一樣，現在停就算數。'},
+       {label:'繼續',k:'went',react:'😏',now:'繼續了也不是終點，下一關還有路。'}
      ]}}
    ],
    stages:[
-     {step:'她先這樣',t:'先開鏡頭、先做給你看',q:'「我先開喔」「我這邊沒人」',d:'她先開、先脫——不是因為她大方，是要讓你覺得「她都這樣了，我也跟著沒差」。她秀的每一步，都是設計好要你跟著做的鉤。',truth:'對方先做給你看，正是要降低你的戒心。那不是真的，是劇本。'},
-     {step:'最關鍵的幾秒',t:'催你「快、趁現在」',q:'「快點」「換你囉」',d:'催你、限你時間，是故意的。因為你一冷靜就會發現很怪。他要的就是你在來不及想的時候做決定，接著就是勒索。',truth:'越催你「現在馬上」，越要停。那三秒的冷靜，就是你的煞車。'}
+     {step:'她先這樣',t:'先開鏡頭、先做給你看',q:'「我先開喔」',d:'不是她大方，是要你覺得「我跟著也沒差」。',truth:'那常常是錄好的畫面，是劇本。'},
+     {step:'最關鍵的幾秒',t:'催你「快、趁現在」',q:'「換你囉，快點」',d:'你一冷靜就會發現不對，所以他不給你時間。',truth:'越催你，越要先停三秒。'}
    ]},
 
   {id:'v3',av:'😈',who:'小雨',rel:'翻臉了',preview:'我錄影了，不給就發出去',
-   title:'我錄影了',sub:'翻臉勒索 · 現在還能回頭',type:'這一關：被威脅的當下怎麼辦？',
+   title:'我錄影了',sub:'翻臉勒索 · 現在還能回頭',type:'被威脅的當下怎麼辦？',
    tricks:['threat','secret','more'],
    takeaway:['付了只會有下一次。','<span class="hl">慌的時候，停手、找大人。</span>'],
-   consent:'就算之前開過鏡頭、傳過、付過，<b>都不等於同意被威脅，也不用再答應下一個要求。</b>拿影像威脅人是犯罪，錯的是他。',
+   consent:'之前開過、傳過、付過，<b>都不等於同意被威脅。</b>拿影像威脅人是犯罪，錯的是他。',
    beats:[
      {trick:'threat',scene:[
        {jump:'幾分鐘後'},
        {sys:'她的語氣突然變了。'},
        {them:'我剛剛全程錄影囉🙂 你剛的樣子我都有'},
-       {them:'不想被我發給你 IG 所有朋友的話，就乖乖聽話'},
-       {inner:'一瞬間冷汗。完了，怎麼辦'}
+       {them:'不想被我發給你 IG 所有朋友，就乖乖聽話'},
+       {inner:'一瞬間冷汗。完了'}
      ],decide:{options:[
-       {label:'不要啊！你要什麼我都給',k:'went',react:'很好，先'+moneyAct.slice(0,4)+'…',now:'嚇到想求饒很正常。說了這句，也還沒付，現在還能停。'},
-       {label:'先截圖這段對話',k:'saw',react:'你截圖也沒用啦',now:'你看穿了。先留證據，就是把主動權拿回來的第一步。'},
-       {label:'那…我們可以談談嗎',k:'mid',react:'沒得談，照做就對了',now:'想談是想找出路。但跟他談不會有出路，出路在找人。'}
+       {label:'不要啊！你要什麼我都給',k:'went',react:'很好。先'+pay+'，等我指示',now:'說了這句也還沒付，現在還能停。'},
+       {label:'先截圖這段對話',k:'saw',react:'你截圖也沒用啦'},
+       {label:'那…我們可以談談嗎',k:'mid',react:'沒得談，照做就對了',now:'跟他談沒有出路，出路在找人。'}
      ]},
      back:{scene:[
-       {inner:'等等…先深呼吸。他還沒發，我也還沒付'}
+       {inner:'先深呼吸。他還沒發，我也還沒付'}
      ],options:[
-       {label:'先不回他，截圖留證據',k:'saw',react:'（已讀不回）快點回我！',now:'這就是回頭。說過「什麼都給」，不代表真的要給。'},
-       {label:'還是照他說的做',k:'went',react:'這才乖',now:'慌的時候很難想。下一步還有機會停。'}
+       {label:'先不回他，截圖留證據',k:'saw',react:'（已讀不回）快點回我！',now:'說過「都給」，不代表真的要給。'},
+       {label:'還是照他說的做',k:'went',react:'這才乖',now:'慌很正常，下一步還能停。'}
      ]}},
      {trick:'secret',scene:[
-       {them:'去'+moneyAct+'，不然我現在就發'},
+       {them:order+'。不然我現在就發'},
        {them:'敢跟任何人講，我就直接發出去。快點！'}
      ],timed:{seconds:7,warn:'他在逼你… 快選',options:[
-       {label:'好啦我'+pay+'，求你別發',k:'went',react:'乖。對了，再一次喔😏',now:'付了也不是你的錯。現在停下來、去找人，都還來得及。'},
-       {label:'不給。這是恐嚇，違法的',k:'saw',react:'你以為報警有用？',now:'你看穿了。他越說報警沒用，越代表他怕。'},
-       {label:'先給一點，他應該就放過我',k:'mid',react:'才這點？不夠，再給',now:'想先止血很正常。但給一點，他只會要更多。'}
-     ],timeoutNow:'時間到了，你還沒付——這不是慢，是你還在想。被威脅時，停下來比照做好。'}},
+       {label:'好啦我'+pay+'，求你別發',k:'went',react:'乖。對了，再一次喔😏',now:'付了也不是你的錯，現在找人還來得及。'},
+       {label:'不給。這是恐嚇，違法的',k:'saw',react:'你以為報警有用？'},
+       {label:'先給一點，他應該就放過我',k:'mid',react:'才這點？不夠，再給',now:'給一點，他只會要更多。'}
+     ],timeoutNow:'你還沒付。停下來，比照做好。'}},
      {trick:'more',scene:[
        {them:(isJr?'點數':'錢')+'收到了~但我想想，再給一次好了😏'},
        {inner:'果然…根本沒有完'}
      ],decide:{options:[
-       {label:'截圖蒐證＋告訴大人＋打165／113',k:'saw',react:'（你不再被他牽著走）',now:'你看穿了。就算前面付過，現在停下來、找人，就是最好的時機。'},
-       {label:'再給最後一次，這次一定放過我',k:'went',react:'（他已經在等下一次）',now:'想讓事情結束很正常。但結束的方法不是付錢，是找人。'},
-       {label:'封鎖他假裝沒事',k:'mid',react:'（威脅還在，證據也沒了）',now:'想躲開很正常。封鎖前先截圖，然後還是要找大人。'}
+       {label:'截圖蒐證＋告訴大人＋打165／113',k:'saw',react:'（你不再被他牽著走）'},
+       {label:'再給最後一次，這次一定放過我',k:'went',react:'（他已經在等下一次）',now:'結束的方法不是付錢，是找人。'},
+       {label:'封鎖他假裝沒事',k:'mid',react:'（威脅還在，證據也沒了）',now:'封鎖前先截圖，還是要找大人。'}
      ]},
      back:{scene:[
        {them:'最後一次啦，這次真的最後😏'},
        {inner:'他上次也這樣說'}
      ],options:[
-       {label:'不付了。截圖、找大人、打165／113',k:'saw',react:'（你停止了被牽著走）',now:'這就是回頭。付過幾次都一樣，現在停，就從現在開始算。'},
-       {label:'我不知道怎麼辦…',k:'mid',react:'（他還在傳訊息）',now:'不知道怎麼辦，就是該找人的時候。下面有一段求助練習。'}
+       {label:'不付了。截圖、找大人、打165／113',k:'saw',react:'（你停止了被牽著走）',now:'付過幾次都一樣，現在停就從現在算。'},
+       {label:'我不知道怎麼辦…',k:'mid',react:'（他還在傳訊息）',now:'不知道怎麼辦，就是該找人的時候。'}
      ]}}
    ],
    stages:[
-     {step:'他先這樣',t:'翻臉、宣稱「錄影了」',q:'「我全程錄影囉，不聽話就發出去」',d:'對方一拿到畫面就翻臉勒索。要知道——那個「我錄影了」很多時候是側錄、甚至合成唬你的，目的就是要你嚇到、照做。',truth:'先別慌、別急著證明。嚇你，正是他唯一的武器。'},
-     {step:'接著',t:'逼你花錢，還叫你別說',q:'「去'+moneyAct+'」「敢跟人講就發」',d:'慌的時候會想花錢趕快了事；他又叫你別說，就是要你一個人扛。'+(isJr?'買點數給他':'轉帳給他')+'只會換來下一次，永遠付不完。',truth:'越叫你別說，越要找人說。把問題交給能處理的人。'},
-     {step:'最後',t:'付了還要、說是最後一次',q:'「再給一次好了」',d:'拿你的影像威脅、勒索都是犯罪，不論對方是誰。截圖蒐證、不要刪對話、告訴信任的大人、撥 165 反詐騙或 113。',truth:'不管前面付過幾次，現在停下來、找人，都來得及。'}
+     {step:'他先這樣',t:'翻臉、宣稱「錄影了」',q:'「不聽話就發出去」',d:'「錄影」可能是側錄，也可能是合成唬你的。',truth:'嚇你，是他唯一的武器。'},
+     {step:'接著',t:'逼你'+pay+'，還叫你別說',q:'「'+order+'」「敢跟人講就發」',d:'他要你一個人扛，才能一直要。',truth:'越叫你別說，越要找人說。'},
+     {step:'最後',t:'付了還要',q:'「再給一次好了」',d:'付錢只會換來下一次。',truth:'付過幾次都一樣，現在停、找人，都來得及。'}
    ]}
 ]};
 }
@@ -508,7 +511,7 @@ modeOpts.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{modeOpts.querySelect
 function applyMode(){
   if(!isReview())return;
   document.getElementById('coverText').innerHTML='<h1>那時候，<br><span class="em">對方用了哪些招？</span></h1><p class="lede">這種事，通常不是一下子發生的。</p><p class="lede">我們一起慢慢看，對方每一步是怎麼推著你走的。</p><p class="lede" style="margin-top:14px;"><b>不管你那時候怎麼選，<br>錯的都不是你。現在也還能回頭。</b></p>';
-  document.getElementById('listNote').innerHTML='這裡不是考試，沒有倒數，也沒有對錯分數。<br>你可以選<b>你那時候真的會怎麼做</b>，也可以選<b>你現在會怎麼做</b>。<br>每一關結束，會揭曉對方用了哪幾招。';
+  document.getElementById('listNote').innerHTML='不是考試，沒有倒數。<br>選<b>那時候會怎麼做</b>或<b>現在會怎麼做</b>都可以。';
 }
 gateBtn.onclick=()=>{if(!(session.role&&session.mode))return;session.unit=unitInput.value.trim();store.session={role:session.role,unit:session.unit,mode:session.mode,at:new Date().toISOString()};saveStore(store);applyMode();gate.style.display='none';cover.style.display='flex';};
 
@@ -631,7 +634,6 @@ function showTimed(beat,i){
     addInner('時間到了，對方還在催…');await wait(1100);
     picks.push({k:'mid',t:beat.trick,b:i,back:false,label:'（時間到，還沒決定）'});
     if(!await fb(beat.trick,'mid',d.timeoutNow,false,true))return;
-    if(beat.back)return runBack(beat,i);
     runBeats(i+1);
   }
   buildChoices(shuffle(d.options),(op)=>{if(picked)return;picked=true;cleanup();afterPick(op,beat,i,false);});
@@ -665,6 +667,8 @@ function presentFeedback(className,html){
       finish(true);
     };
     w.onClick=function(e){
+      var wb=e.target&&e.target.closest&&e.target.closest('.fbwhybtn');
+      if(wb){e.preventDefault();e.stopPropagation();var c=wb.closest('.fbcard');if(c)c.classList.toggle('open');return;}
       e.preventDefault();e.stopPropagation();
       if(Date.now()-w.t0<600)return; /* 避免連點直接跳過 */
       finish(true);
@@ -681,9 +685,9 @@ function fb(trick,k,now,isBack,isTimeout){
   else if(isTimeout)badge=`<div class="fbbadge">⏱️ 時間到</div>`;
   else badge=`<div class="fbbadge">🎣 對方出招</div>`;
   const html=`<div class="fbcard">${badge}
-    <div class="fbrow"><div class="fbk">對方用了哪一招</div><div class="fbv"><span class="fbic">${T.ic}</span><b>${T.n}</b>：${T.d}</div></div>
-    <div class="fbrow"><div class="fbk">為什麼有效</div><div class="fbv">${T.why}</div></div>
-    <div class="fbrow now"><div class="fbk">你現在還能怎麼做</div><div class="fbv">${now||T.now}</div></div>
+    <div class="fbtrick"><span class="fbic">${T.ic}</span><b>${T.n}</b>　${T.d}</div>
+    <button class="fbwhybtn" type="button">為什麼有效？</button><div class="fbwhy">${T.why}</div>
+    <div class="fbrow now"><div class="fbk">你現在還能</div><div class="fbv">${now||T.now}</div></div>
     <div class="fbtap">點一下繼續</div></div>`;
   return presentFeedback('flash card show',html);
 }
@@ -699,25 +703,24 @@ function revealHTML(L,arr){
   return `<div class="reveal"><div class="lbl">揭 曉 · 這 一 關 對 方 用 了 ${L.tricks.length} 招</div>${L.tricks.map((k,ix)=>{const T=TRICKS[k];return `<div class="rvcard ${caughtHere[k]?'caught':''}" style="animation-delay:${ix*.25}s"><span class="rvic">${T.ic}</span><div><div class="rvn">${T.n}${caughtHere[k]?'<span class="star">⭐ 你看穿了</span>':''}</div><div class="rvd">${T.d}</div></div></div>`;}).join('')}</div>`;
 }
 function topHTML(top,scope){
-  if(!top)return `<div class="profilecard"><div class="lbl">${scope} · 對 方 哪 一 招 最 有 效</div><div class="wkname">這${scope==='這 一 關'?'一關':'三關'}的招，<span class="hl" style="color:var(--safe)">你都看穿了</span></div><div class="wkdesc">又快又急的局裡還能看出對方在出招，很不簡單。真的遇到，記得也這樣停一下。</div></div>`;
+  if(!top)return `<div class="profilecard"><div class="lbl">${scope} · 對 方 哪 一 招 最 有 效</div><div class="wkname">這${scope==='這 一 關'?'一關':'三關'}的招，<span class="hl" style="color:var(--safe)">你都看穿了</span></div><div class="wkdesc">真的遇到，也這樣停一下。</div></div>`;
   const T=TRICKS[top];
-  return `<div class="profilecard"><div class="lbl">${scope} · 對 方 哪 一 招 對 你 最 有 效</div><div class="wkname"><span class="fbic">${T.ic}</span>「<span class="hl">${T.n}</span>」</div><div class="wkdesc"><b>為什麼有效：</b>${T.why}<br><b>你現在還能怎麼做：</b>${T.now}</div><div class="wknote">這說的是對方的招有多會設計，不是說你是哪種人。很多人遇到這招，都會被帶著走。</div></div>`;
+  return `<div class="profilecard"><div class="lbl">${scope} · 對 方 哪 一 招 對 你 最 有 效</div><div class="wkname"><span class="fbic">${T.ic}</span>「<span class="hl">${T.n}</span>」</div><div class="wkdesc">${T.why}<br><b>你現在還能：</b>${T.now}</div><div class="wknote">說的是對方的招，不是你是哪種人。</div></div>`;
 }
 const HELP_PRACTICE=`<div class="practice"><div class="lbl">求 助 練 習</div>
-  <div class="pstep"><div class="pn">1</div><div class="pb"><b>第一句可以這樣說</b>（點一句你說得出口的）
+  <div class="pstep"><div class="pn">1</div><div class="pb"><b>第一句這樣說</b>（點一句說得出口的）
     <div class="lines">
       <button class="sayline">「有人拿照片威脅我。我很怕被罵，但我需要你先陪我。」</button>
-      <button class="sayline">「我遇到一件網路上的事，有點嚴重，可以跟你說嗎？」</button>
-      <button class="sayline">「我被騙了，對方要我付錢，我不知道怎麼辦。」</button>
+      <button class="sayline">「我遇到網路上的事，有點嚴重，可以跟你說嗎？」</button>
       <button class="sayline">「你先不要生氣，聽我講完好不好？」</button>
     </div><div class="pick" aria-live="polite"></div></div></div>
-  <div class="pstep"><div class="pn">2</div><div class="pb"><b>第一個大人沒接住，再找下一個</b><br>他可能太驚訝、先罵人，不代表你不該說。換一個人：家人、導師、輔導老師、學校社工、教官，或直接打 <b>113</b>（保護專線）、<b>165</b>（反詐騙）、到警察局。影像被散布，可以請大人協助向衛福部性影像處理中心、iWIN 申請下架。</div></div>
-  <div class="pstep"><div class="pn">3</div><div class="pb"><b>可以找一個朋友陪你去說</b><br>不用一個人走進辦公室。如果是朋友跟你說他遇到這種事：<b>陪他去找大人</b>，不用自己幫他處理照片，也不用替他保密。</div></div>
+  <div class="pstep"><div class="pn">2</div><div class="pb"><b>第一個大人沒接住，換下一個</b><br>家人、導師、輔導老師、學校社工，或打 <b>113</b>、<b>165</b>。</div></div>
+  <div class="pstep"><div class="pn">3</div><div class="pb"><b>找朋友陪你去說</b><br>朋友遇到也一樣：陪他找大人，不用替他保密。</div></div>
 </div>`;
 function bindPractice(){
   debriefBody.querySelectorAll('.practice .sayline').forEach(b=>b.onclick=()=>{
     debriefBody.querySelectorAll('.practice .sayline').forEach(x=>x.classList.remove('on'));b.classList.add('on');
-    const pk=debriefBody.querySelector('.practice .pick');if(pk)pk.innerHTML='好，就是這句。<b>現在想一個你會對他說的人。</b>';
+    const pk=debriefBody.querySelector('.practice .pick');if(pk)pk.innerHTML='好。<b>現在想一個你會對他說的人。</b>';
   });
 }
 function yourPicks(arr,idx){
@@ -729,8 +732,8 @@ function runDebrief(){
   const top=topTrick(picks);
   const stHTML=curLevel.stages.map((s,idx)=>`<div class="stage"><div class="step">${s.step}</div><h3>${s.t}</h3>${yourPicks(picks,idx)}<p><span class="q">${s.q}</span><br>${s.d}</p><span class="truth">${s.truth}</span></div>`).join('');
   const ta=curLevel.takeaway.join('<br>');
-  const sub=isReview()?'那時候會心動、會慌，都很正常。<b>問題不在你，在於有人專門設計來利用這些反應。</b>':'會心動、會衝動是正常的，<b>問題不在你有慾望，在於有人專門設計來利用它。</b>';
-  debriefBody.innerHTML=`${revealHTML(curLevel,picks)}${topHTML(top,'這 一 關')}<div class="consent"><div class="lbl">${CONSENT_LBL}</div>${curLevel.consent}</div><div class="takeaway"><div class="lbl">記 住 這 句 就 好</div><div class="line">${ta}</div></div><h2>拆給你看</h2><div class="sub">${curLevel.type}<br>${sub}</div>${stHTML}<div class="help">${HELP}</div>${HELP_PRACTICE}<div class="reflect"><div class="rq"><b>想一下：</b>剛剛哪一招最難招架？當下你心裡在想什麼？</div></div><button class="btn" onclick="startLevel('${curLevel.id}')">再玩一次（試試看穿更多招）</button><button class="btn ghost" onclick="quitToMenu()">回訊息列表</button>`;
+  const sub=isReview()?'會心動、會慌都正常，<b>錯的是設計這一局的人。</b>':'會心動很正常，<b>問題在有人專門設計來利用它。</b>';
+  debriefBody.innerHTML=`${revealHTML(curLevel,picks)}${topHTML(top,'這 一 關')}<div class="consent"><div class="lbl">${CONSENT_LBL}</div>${curLevel.consent}</div><div class="takeaway"><div class="lbl">記 住 這 句 就 好</div><div class="line">${ta}</div></div><h2>拆給你看</h2><div class="sub">${curLevel.type}<br>${sub}</div>${stHTML}<div class="help">${HELP}</div>${HELP_PRACTICE}<button class="btn" onclick="startLevel('${curLevel.id}')">再玩一次（試試看穿更多招）</button><button class="btn ghost" onclick="quitToMenu()">回訊息列表</button>`;
   bindPractice();
   debrief.scrollTop=0;
   debrief.classList.add('show');
@@ -741,9 +744,9 @@ function showSummary(){
   lv.forEach(L=>{(store.results[L.id]||[]).forEach(p=>all.push(p));});
   const top=topTrick(all);
   const backN=all.filter(p=>p.back&&p.k==='saw').length;
-  const backNote=backN?`<div class="help" style="border-color:rgba(48,209,88,.35);">你有 <b>${backN}</b> 次是<b>先跟著走、後來回頭</b>。這很重要：答應過、做過，都還能停。</div>`:'';
+  const backNote=backN?`<div class="help" style="border-color:rgba(48,209,88,.35);">你有 <b>${backN}</b> 次<b>先跟著走、後來回頭</b>。做過了，也還能停。</div>`:'';
   const finalLine=top?TRICKS[top].take:'你比你以為的，<span class="hl">更會看穿對方的招</span>。';
-  debriefBody.innerHTML=`<h2>🗂️ 招數圖鑑</h2><div class="sub">三關的招都揭曉了。⭐ 是你<b>看穿</b>的（包括後來回頭的）——想收集更多，可以再玩一次。<br>已揭曉 ${seenN()}/8　⭐ ${caughtN()}/8</div>${dexHTML()}${topHTML(top,'三 關 看 下 來')}${backNote}<div class="consent"><div class="lbl">${CONSENT_LBL}</div>聊過、加了好友、開過鏡頭、付過錢，<b>都不等於同意後面的要求。</b>不管走到哪一步，現在都還能回頭，也有人願意陪你處理。</div><div class="takeaway"><div class="lbl">最 該 記 住 的 一 句</div><div class="line">${finalLine}</div></div><div class="help">${HELP}</div>${HELP_PRACTICE}<button class="btn ghost" onclick="quitToMenu()">回訊息列表</button>`;
+  debriefBody.innerHTML=`<h2>🗂️ 招數圖鑑</h2><div class="sub">⭐ 是你看穿或回頭的招，重玩可以收集更多。</div>${dexHTML()}${topHTML(top,'三 關 看 下 來')}${backNote}<div class="consent"><div class="lbl">${CONSENT_LBL}</div>聊過、開過鏡頭、付過錢，<b>都不等於同意後面的要求。</b>走到哪一步都還能回頭。</div><div class="takeaway"><div class="lbl">最 該 記 住 的 一 句</div><div class="line">${finalLine}</div></div><div class="help">${HELP}</div>${HELP_PRACTICE}<button class="btn ghost" onclick="quitToMenu()">回訊息列表</button>`;
   bindPractice();
   debrief.scrollTop=0;
   debrief.classList.add('show');
