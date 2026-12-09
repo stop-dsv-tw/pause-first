@@ -233,6 +233,7 @@
   .pstep{display:flex;gap:10px;padding:8px 0;}
   .pn{width:22px;height:22px;border-radius:50%;background:rgba(48,209,88,.18);color:var(--safe);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
   .pb{font-size:13px;line-height:1.7;color:#9a9a9e;}
+  .pb a{color:#5aa0ff;text-decoration:underline;}
   .pb b{color:#fff;}
   .lines{display:flex;flex-direction:column;gap:6px;margin-top:8px;}
   .sayline{background:var(--field);border:1px solid #2c2c2e;color:#e5e5ea;border-radius:12px;padding:9px 11px;font-size:13px;text-align:left;font-family:inherit;cursor:pointer;line-height:1.5;}
@@ -716,6 +717,7 @@ const HELP_PRACTICE=`<div class="practice"><div class="lbl">求 助 練 習</div
     </div><div class="pick" aria-live="polite"></div></div></div>
   <div class="pstep"><div class="pn">2</div><div class="pb"><b>第一個大人沒接住，換下一個</b><br>家人、導師、輔導老師、學校社工，或打 <b>113</b>、<b>165</b>。</div></div>
   <div class="pstep"><div class="pn">3</div><div class="pb"><b>找朋友陪你去說</b><br>朋友遇到也一樣：陪他找大人，不用替他保密。</div></div>
+  <div class="pstep"><div class="pn">4</div><div class="pb"><b>影像被傳出去，或被拿來威脅</b><br><a href="https://siarc.mohw.gov.tw/" target="_blank" rel="noopener">性影像處理中心</a>可以申訴下架：專線 <a href="tel:0266057373" style="white-space:nowrap">02-6605-7373</a>，<a href="https://siarc.mohw.gov.tw/consult.php" target="_blank" rel="noopener">文字諮詢</a>每天 9:00–22:00，不想講電話也可以用。<br>先截圖、留網址，再交給大人一起處理。</div></div>
 </div>`;
 function bindPractice(){
   debriefBody.querySelectorAll('.practice .sayline').forEach(b=>b.onclick=()=>{
