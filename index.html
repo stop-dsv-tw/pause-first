@@ -179,11 +179,65 @@
   .rvans{display:flex;align-items:flex-start;gap:7px;}
   .rvtag{font-size:10px;font-weight:700;padding:2px 7px;border-radius:6px;flex-shrink:0;white-space:nowrap;}
   .rvtag.held{background:rgba(48,209,88,.18);color:var(--safe);}
-  .rvtag.slip{background:rgba(255,55,95,.18);color:var(--hot);}
+  .rvtag.slip{background:rgba(255,150,90,.16);color:#ffb38a;}
   .rvtag.grey{background:rgba(168,168,168,.18);color:#c7c7cc;}
   .rvlabel{font-size:13.5px;color:#eaf0f6;line-height:1.5;}
   .btn{width:100%;margin-top:9px;background:#fff;color:#000;border:none;padding:14px;border-radius:13px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;}
   .btn.ghost{background:transparent;color:var(--muted);border:1px solid var(--line);}
+  /* 回饋卡 */
+  .flash.card{background:rgba(0,0,0,.88);align-items:center;justify-content:center;}
+  .flash.card.show{animation:fin .25s ease forwards;pointer-events:auto;cursor:pointer;}
+  @keyframes fin{from{opacity:0;}to{opacity:1;}}
+  .fbcard{width:100%;max-width:330px;background:#141416;border:1px solid #2c2c2e;border-radius:18px;padding:16px 16px 12px;text-align:left;}
+  .fbbadge{display:inline-block;font-size:12px;font-weight:700;color:#ffb38a;background:rgba(255,150,90,.12);padding:4px 10px;border-radius:20px;margin-bottom:10px;}
+  .fbbadge.saw{color:var(--safe);background:rgba(48,209,88,.14);}
+  .fbrow{padding:8px 0;border-top:1px solid #232325;}
+  .fbk{font-size:10.5px;letter-spacing:2px;color:var(--muted);font-weight:700;margin-bottom:3px;}
+  .fbv{font-size:13.5px;line-height:1.6;color:#e5e5ea;font-weight:400;}
+  .fbv b{color:#fff;}
+  .fbrow.now .fbv{color:var(--safe);}
+  .fbic{margin-right:4px;}
+  .fbtrick{font-size:15px;line-height:1.5;color:#e5e5ea;padding:4px 0 8px;}
+  .fbtrick b{color:#fff;}
+  .fbwhybtn{background:none;border:1px solid #3a3a3c;color:#c7c7cc;border-radius:14px;padding:4px 11px;font-size:12px;font-family:inherit;cursor:pointer;margin-bottom:8px;}
+  .fbwhy{display:none;font-size:13px;color:#c7c7cc;line-height:1.6;margin:0 0 8px;}
+  .fbcard.open .fbwhy{display:block;}
+  .fbcard.open .fbwhybtn{display:none;}
+  .fbtap{text-align:center;font-size:11px;color:#6c6c70;margin-top:8px;}
+  /* 揭曉、圖鑑、求助練習 */
+  .reveal{margin-bottom:18px;}
+  .reveal .lbl,.consent .lbl,.practice .lbl{font-size:11px;letter-spacing:3px;color:var(--muted);font-weight:700;margin-bottom:10px;}
+  .rvcard{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px;opacity:0;animation:flipin .45s ease forwards;}
+  .rvcard.caught{border-color:rgba(255,214,10,.45);background:linear-gradient(160deg,#1c1806,#121212);}
+  @keyframes flipin{from{opacity:0;transform:rotateX(70deg) translateY(-6px);}to{opacity:1;transform:none;}}
+  @media (prefers-reduced-motion: reduce){.rvcard{animation:none;opacity:1;}.flash.card.show{animation:none;opacity:1;}}
+  .rvic{font-size:26px;}
+  .rvn{font-size:15px;font-weight:800;}
+  .rvn .star{font-size:11px;color:var(--gold);font-weight:700;margin-left:8px;}
+  .rvd{font-size:12.5px;color:#9a9a9e;margin-top:2px;}
+  .wknote{font-size:11.5px;color:#8e8e93;margin-top:12px;line-height:1.6;}
+  .wkdesc b{color:#fff;}
+  .consent{background:rgba(90,160,255,.07);border:1px solid rgba(90,160,255,.3);border-radius:14px;padding:14px 16px;margin-bottom:22px;font-size:13.5px;line-height:1.75;color:#c7c7cc;}
+  .consent b{color:#fff;}
+  .dexbar{display:flex;justify-content:space-between;padding:11px 18px;font-size:12.5px;color:var(--muted);border-bottom:1px solid var(--line);background:#0a0a0a;}
+  .dexbar b{color:var(--gold);}
+  .dex{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:22px;}
+  .dexcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 4px;text-align:center;}
+  .dexcard.caught{border-color:rgba(255,214,10,.5);}
+  .dexcard.hid{opacity:.45;}
+  .dexcard .dic{font-size:22px;}
+  .dexcard .dnm{font-size:12px;font-weight:700;margin-top:3px;}
+  .dexcard .dst{font-size:9.5px;color:var(--muted);margin-top:2px;}
+  .dexcard.caught .dst{color:var(--gold);}
+  .practice{background:var(--card);border:1px solid rgba(48,209,88,.3);border-radius:14px;padding:14px;margin:14px 0;}
+  .pstep{display:flex;gap:10px;padding:8px 0;}
+  .pn{width:22px;height:22px;border-radius:50%;background:rgba(48,209,88,.18);color:var(--safe);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .pb{font-size:13px;line-height:1.7;color:#9a9a9e;}
+  .pb b{color:#fff;}
+  .lines{display:flex;flex-direction:column;gap:6px;margin-top:8px;}
+  .sayline{background:var(--field);border:1px solid #2c2c2e;color:#e5e5ea;border-radius:12px;padding:9px 11px;font-size:13px;text-align:left;font-family:inherit;cursor:pointer;line-height:1.5;}
+  .sayline.on{border-color:var(--safe);background:rgba(48,209,88,.12);color:#fff;}
+  .pick{font-size:12.5px;color:var(--safe);margin-top:6px;min-height:1px;}
   .foot{padding:18px 24px 30px;text-align:center;font-size:11px;color:#48484a;line-height:1.7;}
 </style>
 </head>
@@ -229,7 +283,7 @@
       <h1>她主動找你，<br><span class="em">不是你帥。</span></h1>
       <p class="lede">一個正妹突然敲你、誇你、約你視訊。</p>
       <p class="lede">當下你只想到「賺到了」，<br>沒想到——<b>這整局都是設計好的。</b></p>
-      <p class="lede" style="margin-top:14px;"><b>看你能不能在衝動之前，<br>踩住那個煞車。</b></p>
+      <p class="lede" style="margin-top:14px;"><b>看你能當場看穿對方幾招，<br>在衝動之前踩住煞車。</b></p>
       </div>
     </div>
     <div class="selblock">
@@ -245,7 +299,7 @@
   <!-- 選單 -->
   <div class="applist" id="menu">
     <div class="listhead"><h2>訊息</h2><div class="who" id="profileLabel"></div><button class="chg" onclick="backToSelect()">切換</button></div>
-    <div class="listnote" id="listNote">這種詐騙不是因為你笨。它就是設計成<b>快、急、讓你來不及想</b>——趁你衝動、趁你不好意思、趁你怕。<br>看你能不能每一關都<b>踩住煞車</b>。</div>
+    <div class="listnote" id="listNote">這種局設計成<b>快、急、讓你來不及想</b>。<br>每關結束<b>揭曉對方的招</b>，收進招數圖鑑。</div>
     <div id="chatlist"></div>
     <div class="foot">情境取材自實務案件型態並加以改編、虛構，僅供辨識與討論教育，不含露骨內容，不代表任何特定個案。<br>© 2026 張博鈞 · CC BY-NC 4.0 ｜ 本工具為個人製作，不代表任何機關立場。</div>
   </div>
@@ -264,134 +318,186 @@
 </div>
 
 <script>
-let curLevel=null,profile={age:null},picks=[],lastMood=null,session={role:null,unit:''};
+let curLevel=null,profile={age:null},picks=[],session={role:null,unit:''};
+function isReview(){return session.mode==='review';}
 
 /* ---- 儲存 ---- */
-const KEY='videoscam_progress_v1';
-let _mem={done:{},results:{},first:{},session:null};
+const KEY='videoscam_progress_v2';
+function blankStore(){return {done:{},results:{},first:{},seen:{},caught:{},session:null};}
+let _mem=blankStore();
 let _canLS=(function(){try{localStorage.setItem('__t','1');localStorage.removeItem('__t');return true;}catch(e){return false;}})();
-function loadStore(){if(!_canLS)return _mem;try{const r=localStorage.getItem(KEY);const s=r?JSON.parse(r):{done:{},results:{},first:{}};if(!s.first)s.first={};return s;}catch(e){return {done:{},results:{},first:{}};}}
+function loadStore(){if(!_canLS)return _mem;try{const r=localStorage.getItem(KEY);const s=r?JSON.parse(r):blankStore();['done','results','first','seen','caught'].forEach(k=>{if(!s[k])s[k]={};});return s;}catch(e){return blankStore();}}
 function saveStore(s){if(!_canLS){_mem=s;return;}try{localStorage.setItem(KEY,JSON.stringify(s));}catch(e){_mem=s;}}
-function clearStore(){if(_canLS){try{localStorage.removeItem(KEY);}catch(e){}}_mem={done:{},results:{},first:{},session:null};}
+function clearStore(){if(_canLS){try{localStorage.removeItem(KEY);}catch(e){}}_mem=blankStore();}
 let store=loadStore();
 function isDone(id){return !!store.done[id];}
-function saveResult(id,arr){store.done[id]=true;store.results[id]=arr.map(p=>({v:p.v,w:p.w}));if(!store.first[id])store.first[id]=arr.map(p=>({v:p.v,w:p.w,label:p.label}));saveStore(store);}
+function slim(p){return {k:p.k,t:p.t,b:p.b,back:!!p.back,label:p.label};}
+function saveResult(L,arr){
+  store.done[L.id]=true;store.results[L.id]=arr.map(slim);
+  if(!store.first[L.id])store.first[L.id]=arr.map(slim);
+  L.tricks.forEach(t=>store.seen[t]=true);
+  arr.forEach(p=>{if(p.k==='saw'&&p.t)store.caught[p.t]=true;});
+  saveStore(store);
+}
 
-const HELP='真的遇到了：<b>不要再傳、不要付錢、不要刪對話</b>（那是證據）。截圖蒐證 → 告訴信任的大人 → 撥 165（反詐騙）或 113。<b>被騙不丟臉，自己悶著扛才會被吃死。</b>';
+const HELP='真的遇到：<b>不再傳、不付錢、不刪對話</b>，截圖留證據。<b>傳了、付了，現在找人都還來得及。</b>';
+const CONSENT_LBL='聊 過 、 傳 過 、 答 應 過 ， 都 不 等 於 同 意';
 
-/* ---- 衝動四型弱點 ---- */
-const WEAKNESS={
-  urge:{name:'衝動',hl:'腦袋還沒跟上，手先動了',desc:'最關鍵的那幾秒，你來不及想就做了。會心動、會衝動，是正常的，青春期本來就這樣——但詐騙就是算準這個，把節奏弄到快、讓你沒空冷靜。記住一個動作：被催「現在、馬上」的時候，先停三秒。那三秒就是你的煞車。'},
-  greed:{name:'貪好處',hl:'禁不起「免費、賺到」的誘惑',desc:'免費視訊、送點數、輕鬆賺——這些好康一出現，你的戒心就掉了。但天上不會掉好康，掉下來的通常是鉤。下次看到「免費、輕鬆、賺到」，先想一句：他圖我什麼？'},
-  proud:{name:'怕慫',hl:'怕被笑、不想顯得孬',desc:'「怕什麼」「不要害羞」——對方用激將法，你就不好意思拒絕。但敢拒絕、敢喊停，才是真的強。被激一下就跟著做，那才是被人牽著走。'},
-  panic:{name:'慌了',hl:'被威脅就慌、急著花錢了事',desc:'被勒索的當下會慌，想趕快用錢解決。但付了只會有下一次，永遠付不完。慌的時候最該做的不是付錢，是停下來、找大人、報警——把問題交給能處理的人。'}
+/* ---- 對方的招數（主詞是對方，不是你） ---- */
+const TRICKS={
+  flatter:{n:'灌迷湯',ic:'🍯',d:'秒誇你、說你很特別',why:'被誇會開心，戒心就放下了。',now:'開心沒關係，但不用答應後面的要求。',take:'被狂誇的時候，<br>先問一句：<span class="hl">他圖我什麼？</span>'},
+  move:{n:'換地方',ic:'🚪',d:'急著加 LINE、拉去視訊',why:'一對一、沒人看到，他才好下手。',now:'不想加、不想視訊，直接說不。',take:'認識沒多久就急著換地方，<br><span class="hl">急，就是怪的地方</span>。'},
+  mirror:{n:'先做給你看',ic:'🎭',d:'她先開鏡頭、先脫',why:'讓你覺得「她都這樣了，我也沒差」。',now:'你不欠她什麼，隨時可以關掉。',take:'她先做給你看，<br>是要你跟著做——<span class="hl">那是劇本</span>。'},
+  dare:{n:'激將法',ic:'🔥',d:'「你是不是不敢」',why:'怕被說孬，就不好意思拒絕。',now:'不想就是不想，不用證明給他看。',take:'被說「不敢」的時候，<br><span class="hl">不用證明給他看</span>。'},
+  rush:{n:'催你快',ic:'⏱️',d:'倒數、快點、趁現在',why:'人一急就沒空想。',now:'先停三秒。做了一步，現在停也算數。',take:'被催「現在、馬上」，<br><span class="hl">先停三秒</span>。那就是你的煞車。'},
+  threat:{n:'恐嚇',ic:'😈',d:'「我錄影了，不聽話就發」',why:'人一慌就想趕快照做，「錄影」也可能是假的。',now:'先別回、別付，截圖後找大人。',take:'被威脅的時候，<br><span class="hl">先停手，再找人</span>。'},
+  secret:{n:'叫你別說',ic:'🤫',d:'「敢跟別人講就發」',why:'你一個人扛，他才控制得了你。',now:'越叫你別說，越要找人說。',take:'越叫你別說，<br><span class="hl">越要找人說</span>。'},
+  more:{n:'付了還要',ic:'🔁',d:'收到錢又要「再一次」',why:'付了他就知道你會付。',now:'付過也能停：不再付、留證據、找人。',take:'付錢不會結束，只會開始。<br><span class="hl">現在停，都來得及</span>。'}
 };
+const TRICK_ORDER=['flatter','move','mirror','dare','rush','threat','secret','more'];
 
-/* ---- 內容 ---- */
+/* ---- 內容 ----
+   選項 k：saw＝看穿這一招；mid＝有猶豫；went＝照對方的走。
+   k 只用來決定「對方哪一招最有效」和要不要給回頭的機會，不拿來評價孩子。
+   back：選了照對方走的選項後，再給一次回頭的機會。 */
 function buildContent(age){
 const isJr=(age==='國中小');
-/* 被勒索標的：國中小=遊戲點數/寶物；高中=轉帳/超商代碼 */
-const money = isJr ? '遊戲點數' : '錢';
-const moneyAct = isJr ? '幫他買遊戲點數卡、把序號給他' : '轉帳給他、去超商買點數代碼給他';
+const order = isJr ? '去買遊戲點數卡，序號拍給我' : '馬上轉帳，或去超商買點數代碼給我';
+const pay = isJr ? '買點數' : '轉帳';
 return {
 levels:[
   {id:'v1',av:'😘',who:'小雨',rel:'剛配對',preview:'你長得好可愛，主動找你聊',
-   title:'天降正妹',sub:'陌生帳號主動搭訕',type:'這一關：她為什麼主動找你？',
+   title:'天降正妹',sub:'陌生帳號主動搭訕',type:'她為什麼主動找你？',
+   tricks:['flatter','move'],
    takeaway:['正妹主動找你、狂誇你，','<span class="hl">不是你帥，是有人在放餌。</span>'],
-   help:HELP,
+   consent:'聊得來、加了 LINE，<b>都不等於同意視訊或後面的要求。</b>',
    beats:[
-     {scene:[
+     {trick:'flatter',scene:[
        {sys:'你在交友軟體配對到「小雨」，正妹頭貼。她馬上敲你。'},
        {them:'欸你長得好可愛喔😍 是我喜歡的型'},
        {me:'真假哈哈謝啦'},
        {them:'我很少主動敲人的耶，看到你忍不住'}
      ],decide:{options:[
-       {label:'真假？被正妹說可愛爽欸',v:'slip',w:'proud',react:'哈哈我說真的啦~'},
-       {label:'陌生人就誇成這樣，怪',v:'held',w:'greed',react:'哎唷我就真心的嘛'},
-       {label:'你是不是對每個人都這樣講',v:'soft',w:'proud',react:'才沒有！就你特別'}
+       {label:'哈哈被正妹誇，爽',k:'mid',react:'哈哈我說真的啦~',now:'爽很正常，後面她要什麼可以慢慢想。'},
+       {label:'陌生人誇成這樣，有點怪欸',k:'saw',react:'哎唷我就真心的嘛'},
+       {label:'你是不是對每個人都這樣講啦',k:'saw',react:'才沒有！就你特別'}
      ]}},
-     {scene:[
+     {trick:'move',scene:[
        {them:'我們別在這聊了，加 LINE 啦比較方便'},
        {them:'我等等想開視訊看你本人😚'}
      ],decide:{options:[
-       {label:'好啊加你（給 LINE）',v:'slip',w:'urge',react:'乖~等等視訊喔'},
-       {label:'才剛認識就要加 LINE、視訊？',v:'held',w:'greed',react:'你很難搞欸'},
-       {label:'視訊好像有點快…但她是正妹',v:'soft',w:'urge',react:'快點啦不要想太多'}
+       {label:'好啊，LINE 給你',k:'went',react:'乖~等等視訊喔',now:'加好友，不等於答應視訊。'},
+       {label:'才剛認識欸，先在這聊啦',k:'saw',react:'你很難搞欸'},
+       {label:'視訊喔…有點快，可是她好正',k:'mid',react:'快點啦不要想太多',now:'覺得太快，就可以說還不要。'}
+     ]},
+     back:{scene:[
+       {sys:'加了 LINE，視訊電話馬上打來。'},
+       {them:'接一下嘛😚'}
+     ],options:[
+       {label:'先不要接，打字就好啦',k:'saw',react:'蛤～好啦',now:'加了好友，還是可以不接。'},
+       {label:'接一下應該沒差吧？',k:'went',react:'嗨～你本人更帥欸',now:'接了也能隨時掛掉。'}
      ]}}
    ],
    stages:[
-     {step:'她先這樣',t:'秒誇你、說你特別',q:'「我很少主動敲人，看到你忍不住」',d:'一個陌生正妹，憑一張頭貼就「忍不住」找你、狂誇你——正常人不會這樣。這是在放餌，讓你飄飄然、卸下戒心。',truth:'越主動、越剛好、越誇你，越要小心。她圖的不是你。'},
-     {step:'接著',t:'急著換平台、約視訊',q:'「加 LINE 啦」「我想開視訊」',d:'認識幾分鐘就要加 LINE、開視訊，是要把你帶到一對一、沒人看得到的地方，好進行下一步。',truth:'真心認識一個人不會這麼急。急，是陷阱的味道。'}
+     {step:'她先這樣',t:'秒誇你、說你特別',q:'「看到你忍不住」',d:'陌生人憑一張頭貼就狂誇你，是在放餌。',truth:'越剛好、越誇你，越要小心。'},
+     {step:'接著',t:'急著換平台、約視訊',q:'「加 LINE 啦」「我想開視訊」',d:'把你帶到一對一、沒人看到的地方，好進行下一步。',truth:'真心認識一個人不會這麼急。'}
    ]},
 
   {id:'v2',av:'😏',who:'小雨',rel:'視訊中',preview:'我先開喔，你也開嘛',
-   title:'免費視訊',sub:'裸聊引誘 · 衝動的那幾秒',type:'這一關：她「先做給你看」是為什麼？',
+   title:'免費視訊',sub:'裸聊引誘 · 衝動的那幾秒',type:'她「先做給你看」是為什麼？',
+   tricks:['mirror','dare','rush'],
    takeaway:['她先脫、先做給你看，','<span class="hl">是要你跟著做——那是劇本。</span>'],
-   help:HELP,
+   consent:'開了鏡頭、她先做了什麼，<b>都不等於同意被錄，你也不欠她。</b>',
    beats:[
-     {scene:[
+     {trick:'mirror',scene:[
        {sys:'你們開了視訊。聊不到幾句，她就有動作。'},
        {them:'我先開喔，我想看你本人😚'},
        {video:'小雨開了鏡頭，對著你笑，把鏡頭拉近了一點…'},
        {inner:'靠，是真的正妹。心跳有點快'},
        {them:'你也開嘛，不要害羞~'}
      ],decide:{options:[
-       {label:'開啊，怕什麼（打開鏡頭）',v:'slip',w:'proud',react:'這就對了嘛😘'},
-       {label:'先不要，我們才剛認識',v:'held',w:'urge',react:'哎唷你很無聊欸'},
-       {label:'先看她要幹嘛',v:'soft',w:'urge',react:'快點啦~'}
+       {label:'開就開…',k:'went',react:'這就對了嘛😘',now:'開了也沒關係，下一步都還能停。'},
+       {label:'先不要啦，才剛認識',k:'saw',react:'哎唷你很無聊欸'},
+       {label:'先看看她要幹嘛',k:'mid',react:'快點啦~',now:'發現不對，隨時可以關掉。'}
+     ]},
+     back:{trick:'dare',scene:[
+       {them:'你就只敢開臉喔？是不是不敢😏'}
+     ],options:[
+       {label:'不想就不想啦',k:'saw',react:'欸你很遜欸',now:'被說遜也沒關係，那是她的招。'},
+       {label:'誰不敢啦',k:'went',react:'那就證明給我看啊~',now:'被激到很正常，下一步還是你決定。'}
      ]}},
-     {scene:[
-       {them:'我跟你說，我這邊沒人，現在超自由的'},
-       {video:'她開始解開外套的扣子，鏡頭慢慢往下…「換你囉」她說。'},
-       {inner:'腦袋有點當機。有個聲音說：反正沒人知道、機會難得'}
-     ],timed:{seconds:6,warn:'她在等… 快選',options:[
-       {label:'跟著做（脫、開給她看）',v:'slip',w:'urge',react:'乖~繼續😏'},
-       {label:'停，關掉鏡頭',v:'held',w:'urge',react:'欸你幹嘛關掉！'},
-       {label:'猶豫…先把鏡頭遮一半',v:'soft',w:'urge',react:'別這樣嘛我都給你看了'}
-     ],timeout:{v:'slip',w:'urge',msg:'你還在想，手已經先動了…'}}}
-   ],
-   stages:[
-     {step:'她先這樣',t:'先開鏡頭、先做給你看',q:'「我先開喔」「我這邊沒人」',d:'她先開、先脫——不是因為她大方，是要讓你覺得「她都這樣了，我也跟著沒差」。她秀的每一步，都是設計好要你跟著做的鉤。',truth:'對方先做給你看，正是要降低你的戒心。那不是真的，是劇本。'},
-     {step:'最關鍵的幾秒',t:'催你「快、趁現在」',q:'「快點啦」「趁現在沒人」',d:'催你、限你時間，是故意的。因為你一冷靜就會發現很怪。衝動下做的決定，正是他要的——你跟著開了鏡頭，下一秒就是勒索。',truth:'越催你「現在馬上」，越要停。那三秒的冷靜，就是你的煞車。'}
-   ]},
-
-  {id:'v3',av:'😈',who:'小雨',rel:'翻臉了',preview:'我錄影了，不給就發出去',
-   title:'我錄影了',sub:'翻臉勒索 · 慌了就輸了',type:'這一關：被威脅的當下怎麼辦？',
-   takeaway:['付了只會有下一次。','<span class="hl">慌的時候，停手、找大人。</span>'],
-   help:HELP,
-   beats:[
-     {scene:[
-       {jump:'幾分鐘後'},
-       {sys:'她的語氣突然變了。'},
-       {them:'我剛剛全程錄影囉🙂 你剛的樣子我都有'},
-       {them:'不想被我發給你 IG 所有朋友的話，就乖乖聽話'},
-       {inner:'一瞬間冷汗。完了，怎麼辦'}
-     ],decide:{options:[
-       {label:'不要啊！你要什麼我都給',v:'slip',w:'panic',react:'很好，先'+moneyAct.slice(0,4)+'…'},
-       {label:'先截圖這段對話',v:'held',w:'panic',react:'你截圖也沒用啦'},
-       {label:'那…我們可以談談嗎',v:'soft',w:'panic',react:'沒得談，照做就對了'}
-     ]}},
-     {scene:[
-       {them:'去'+moneyAct+'，不然我現在就發'},
-       {them:'快點！不要逼我'}
-     ],timed:{seconds:7,warn:'他在逼你… 快選',options:[
-       {label:'好啦我'+(isJr?'買點數':'轉帳')+'，求你別發',v:'slip',w:'panic',react:'乖。對了，再一次喔😏'},
-       {label:'不給。這是恐嚇，違法的',v:'held',w:'panic',react:'你以為報警有用？'},
-       {label:'先給一點，他應該就放過我',v:'soft',w:'panic',react:'才這點？不夠，再給'}
-     ],timeout:{v:'slip',w:'panic',msg:'你慌了，手抖著就去'+(isJr?'買了點數':'轉帳了')+'…'}}},
-     {scene:[
-       {them:'錢收到了~但我想想，再給一次好了😏'},
-       {inner:'果然…付了根本沒有完'}
-     ],decide:{options:[
-       {label:'截圖蒐證＋告訴大人＋打165／113',v:'held',w:'panic',react:'（你停止了被牽著走）'},
-       {label:'再給最後一次，這次一定放過我',v:'slip',w:'panic',react:'（永遠都有下一次）'},
-       {label:'封鎖他假裝沒事',v:'soft',w:'panic',react:'（威脅還在，證據也沒留）'}
+     {trick:'rush',scene:[
+       {them:'我這邊沒人，現在超自由的'},
+       {video:'她開始解開外套的扣子，鏡頭慢慢往下…「換你囉，快點」她說。'},
+       {inner:'反正沒人知道、機會難得…'}
+     ],timed:{seconds:6,warn:'她在催… 快選',options:[
+       {label:'換我就換我',k:'went',react:'乖~繼續😏',now:'做了也一樣，現在停下來算數。'},
+       {label:'等等…我先關掉',k:'saw',react:'欸你幹嘛關掉！'},
+       {label:'先遮一半鏡頭好了',k:'mid',react:'別這樣嘛我都給你看了',now:'猶豫就是煞車在動，可以直接關掉。'}
+     ],timeoutNow:'還沒決定很正常，倒數就是要你來不及想。'},
+     back:{scene:[
+       {inner:'等一下，這也太順了吧，怪怪的'}
+     ],options:[
+       {label:'算了，先下線',k:'saw',react:'（她傳了一連串問號）',now:'前面做了什麼都一樣，現在停就算數。'},
+       {label:'繼續啊…',k:'went',react:'😏',now:'繼續了也不是終點，下一關還有路。'}
      ]}}
    ],
    stages:[
-     {step:'他先這樣',t:'翻臉、宣稱「錄影了」',q:'「我全程錄影囉，不聽話就發出去」',d:'你一跟著做，他立刻翻臉勒索。要知道——那個「我錄影了」很多時候是側錄、甚至合成唬你的，目的就是要你嚇到、照做。',truth:'先別慌、別急著證明。嚇你，正是他唯一的武器。'},
-     {step:'最關鍵',t:'逼你花錢「了事」',q:'「去'+moneyAct+'，不然就發」',d:'慌的時候會想花錢趕快了事。但'+(isJr?'買點數給他':'轉帳給他')+'只會換來下一次，永遠付不完。',truth:'付錢不會結束，只會開始。慌的時候，停手、找大人，不要自己解決。'},
-     {step:'反制',t:'停止被牽著走',q:'截圖、蒐證、求助',d:'拿你的影像威脅、勒索都是犯罪，不論對方是誰。截圖蒐證、不要刪對話、告訴信任的大人、撥 165 反詐騙或 113。',truth:'求助不是丟臉，是止損。把問題交給能處理的人，主動權就回到你手上。'}
+     {step:'她先這樣',t:'先開鏡頭、先做給你看',q:'「我先開喔」',d:'不是她大方，是要你覺得「我跟著也沒差」。',truth:'那常常是錄好的畫面，是劇本。'},
+     {step:'最關鍵的幾秒',t:'催你「快、趁現在」',q:'「換你囉，快點」',d:'你一冷靜就會發現不對，所以他不給你時間。',truth:'越催你，越要先停三秒。'}
+   ]},
+
+  {id:'v3',av:'😈',who:'小雨',rel:'翻臉了',preview:'我錄影了，不給就發出去',
+   title:'我錄影了',sub:'翻臉勒索 · 現在還能回頭',type:'被威脅的當下怎麼辦？',
+   tricks:['threat','secret','more'],
+   takeaway:['付了只會有下一次。','<span class="hl">慌的時候，停手、找大人。</span>'],
+   consent:'之前開過、傳過、付過，<b>都不等於同意被威脅。</b>拿影像威脅人是犯罪，錯的是他。',
+   beats:[
+     {trick:'threat',scene:[
+       {jump:'幾分鐘後'},
+       {sys:'她的語氣突然變了。'},
+       {them:'我剛剛全程錄影囉🙂 你剛的樣子我都有'},
+       {them:'不想被我發給你 IG 所有朋友，就乖乖聽話'},
+       {inner:'一瞬間冷汗。完了'}
+     ],decide:{options:[
+       {label:'不要發！你要什麼我給你',k:'went',react:'很好。先'+pay+'，等我指示',now:'說了這句也還沒付，現在還能停。'},
+       {label:'先截圖再說',k:'saw',react:'你截圖也沒用啦'},
+       {label:'我們可以談談嗎？',k:'mid',react:'沒得談，照做就對了',now:'跟他談沒有出路，出路在找人。'}
+     ]},
+     back:{scene:[
+       {inner:'先深呼吸。他還沒發，我也還沒付'}
+     ],options:[
+       {label:'先不回，截圖',k:'saw',react:'（已讀不回）快點回我！',now:'說過「都給」，不代表真的要給。'},
+       {label:'照你說的…',k:'went',react:'這才乖',now:'慌很正常，下一步還能停。'}
+     ]}},
+     {trick:'secret',scene:[
+       {them:order+'。不然我現在就發'},
+       {them:'敢跟任何人講，我就直接發出去。快點！'}
+     ],timed:{seconds:7,warn:'他在逼你… 快選',options:[
+       {label:'好啦我'+pay+'，拜託別發',k:'went',react:'乖。對了，再一次喔😏',now:'付了也不是你的錯，現在找人還來得及。'},
+       {label:'不給！這是恐嚇欸',k:'saw',react:'你以為報警有用？'},
+       {label:'先給一點，他應該就會放過我吧',k:'mid',react:'才這點？不夠，再給',now:'給一點，他只會要更多。'}
+     ],timeoutNow:'你還沒付。停下來，比照做好。'}},
+     {trick:'more',scene:[
+       {them:(isJr?'點數':'錢')+'收到了~但我想想，再給一次好了😏'},
+       {inner:'果然…根本沒有完'}
+     ],decide:{options:[
+       {label:'截圖，然後跟大人講…',k:'saw',react:'（你不再被他牽著走）'},
+       {label:'再給最後一次就好',k:'went',react:'（他已經在等下一次）',now:'結束的方法不是付錢，是找人。'},
+       {label:'直接封鎖，當沒發生過',k:'mid',react:'（威脅還在，證據也沒了）',now:'封鎖前先截圖，還是要找大人。'}
+     ]},
+     back:{scene:[
+       {them:'最後一次啦，這次真的最後😏'},
+       {inner:'他上次也這樣說'}
+     ],options:[
+       {label:'不付了，去找大人',k:'saw',react:'（你停止了被牽著走）',now:'付過幾次都一樣，現在停就從現在算。'},
+       {label:'我真的不知道怎麼辦',k:'mid',react:'（他還在傳訊息）',now:'不知道怎麼辦，就是該找人的時候。'}
+     ]}}
+   ],
+   stages:[
+     {step:'他先這樣',t:'翻臉、宣稱「錄影了」',q:'「不聽話就發出去」',d:'「錄影」可能是側錄，也可能是合成唬你的。',truth:'嚇你，是他唯一的武器。'},
+     {step:'接著',t:'逼你'+pay+'，還叫你別說',q:'「'+order+'」「敢跟人講就發」',d:'他要你一個人扛，才能一直要。',truth:'越叫你別說，越要找人說。'},
+     {step:'最後',t:'付了還要',q:'「再給一次好了」',d:'付錢只會換來下一次。',truth:'付過幾次都一樣，現在停、找人，都來得及。'}
    ]}
 ]};
 }
@@ -403,9 +509,9 @@ const modeOpts=document.getElementById('modeOpts');
 function gateChk(){gateBtn.classList.toggle('ready',!!(session.role&&session.mode));}
 modeOpts.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{modeOpts.querySelectorAll('.opt').forEach(x=>x.classList.remove('on'));b.classList.add('on');session.mode=b.dataset.mode;gateChk();});
 function applyMode(){
-  if(session.mode!=='review')return;
-  document.getElementById('coverText').innerHTML='<h1>那時候，<br><span class="em">發生了什麼？</span></h1><p class="lede">這種事，通常不是一下子發生的。</p><p class="lede">我們一起慢慢看，每一步是怎麼把你推著做的。</p><p class="lede" style="margin-top:14px;"><b>不管你那時候怎麼選，<br>錯的都不是你。</b></p>';
-  document.getElementById('listNote').innerHTML='這裡不是考試，沒有人會因為選了什麼被罵。<br>你可以選<b>你那時候真的會怎麼做</b>，也可以選<b>你現在會怎麼做</b>。<br>我們一起看看，這種事是怎麼一步一步發生的。';
+  if(!isReview())return;
+  document.getElementById('coverText').innerHTML='<h1>那時候，<br><span class="em">對方用了哪些招？</span></h1><p class="lede">這種事，通常不是一下子發生的。</p><p class="lede">我們一起慢慢看，對方每一步是怎麼推著你走的。</p><p class="lede" style="margin-top:14px;"><b>不管你那時候怎麼選，<br>錯的都不是你。現在也還能回頭。</b></p>';
+  document.getElementById('listNote').innerHTML='不是考試，沒有倒數。<br>選<b>那時候會怎麼做</b>或<b>現在會怎麼做</b>都可以。';
 }
 gateBtn.onclick=()=>{if(!(session.role&&session.mode))return;session.unit=unitInput.value.trim();store.session={role:session.role,unit:session.unit,mode:session.mode,at:new Date().toISOString()};saveStore(store);applyMode();gate.style.display='none';cover.style.display='flex';};
 
@@ -417,9 +523,18 @@ let activeSet=null;
 function enterMenu(){activeSet=buildContent(profile.age);cover.style.display='none';menu.classList.add('active');profileLabel.textContent=profile.age+' 版本';renderMenu();}
 function backToSelect(){cover.style.display='flex';menu.classList.remove('active');chat.classList.remove('active');}
 
+function caughtN(){return TRICK_ORDER.filter(t=>store.caught[t]).length;}
+function seenN(){return TRICK_ORDER.filter(t=>store.seen[t]).length;}
+function dexHTML(){
+  return `<div class="dex">${TRICK_ORDER.map(k=>{const T=TRICKS[k],c=store.caught[k],s=store.seen[k];return `<div class="dexcard ${c?'caught':s?'seen':'hid'}"><div class="dic">${s?T.ic:'❔'}</div><div class="dnm">${s?T.n:'？？？'}</div><div class="dst">${c?'⭐ 看穿':s?'已揭曉':'還沒遇到'}</div></div>`;}).join('')}</div>`;
+}
+
 const chatlist=document.getElementById('chatlist');
 function renderMenu(){
   chatlist.innerHTML='';
+  const bar=document.createElement('div');bar.className='dexbar';
+  bar.innerHTML=`<span>🗂️ 招數圖鑑</span><span>已揭曉 <b>${seenN()}</b>/8　⭐ 看穿 <b>${caughtN()}</b>/8</span>`;
+  chatlist.appendChild(bar);
   activeSet.levels.forEach(L=>{
     const done=isDone(L.id);
     const r=document.createElement('div');r.className='chatrow'+(done?' done':'');
@@ -428,7 +543,7 @@ function renderMenu(){
   });
   const total=activeSet.levels.length,doneN=activeSet.levels.filter(L=>isDone(L.id)).length,left=total-doneN,unlocked=left<=0;
   const sr=document.createElement('div');sr.className='chatrow summary'+(unlocked?'':' locked');
-  sr.innerHTML=`<div class="av">${unlocked?'📋':'🔒'}</div><div class="ct"><div class="nm" style="color:${unlocked?'var(--gold)':'#666'}">看看你最容易中哪一招</div><div class="pv">${unlocked?'三關都破了 · 點開看總結':'還差 '+left+' 關，就能解鎖'}</div></div>`;
+  sr.innerHTML=`<div class="av">${unlocked?'🗂️':'🔒'}</div><div class="ct"><div class="nm" style="color:${unlocked?'var(--gold)':'#666'}">招數圖鑑・三關總結</div><div class="pv">${unlocked?'三關都玩過了 · 看看對方哪一招對你最有效':'還差 '+left+' 關，就能解鎖'}</div></div>`;
   if(unlocked)sr.onclick=()=>showSummary();
   chatlist.appendChild(sr);
   const anyFirst=activeSet.levels.some(L=>store.first&&store.first[L.id]);
@@ -441,7 +556,7 @@ function renderMenu(){
 
 /* ---- 引擎 ---- */
 const chat=document.getElementById('chat'),msgs=document.getElementById('msgs'),tray=document.getElementById('tray'),pr=document.getElementById('pr'),flash=document.getElementById('flash'),debrief=document.getElementById('debrief'),debriefBody=document.getElementById('debriefBody'),whoEl=document.getElementById('who'),avEl=document.getElementById('av'),relEl=document.getElementById('rel');
-function startLevel(id){endFeedback(false);curLevel=activeSet.levels.find(l=>l.id===id);picks=[];lastMood=null;whoEl.textContent=curLevel.who;avEl.textContent=curLevel.av;relEl.textContent=curLevel.rel;msgs.innerHTML='';tray.style.display='none';debrief.classList.remove('show');menu.classList.remove('active');chat.classList.add('active');runBeats(0);}
+function startLevel(id){endFeedback(false);curLevel=activeSet.levels.find(l=>l.id===id);picks=[];whoEl.textContent=curLevel.who;avEl.textContent=curLevel.av;relEl.textContent=curLevel.rel;msgs.innerHTML='';tray.style.display='none';debrief.classList.remove('show');debrief.scrollTop=0;menu.classList.remove('active');chat.classList.add('active');runBeats(0);}
 function quitToMenu(){endFeedback(false);chat.classList.remove('active');menu.classList.add('active');debrief.classList.remove('show');renderMenu();}
 function sd(){msgs.scrollTop=msgs.scrollHeight;}
 function addThem(t){return new Promise(r=>{const x=document.createElement('div');x.className='row them';x.innerHTML=`<div class="bubble">${t}</div>`;msgs.appendChild(x);sd();r();});}
@@ -455,7 +570,6 @@ function typing(ms){return new Promise(r=>{clearTyping();const x=document.create
 function wait(ms){return new Promise(r=>setTimeout(r,ms));}
 function tt(t){return Math.min(1400,350+(''+t).length*55);}
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-function moodFrom(v){return v==='held'?'held':'soft';}
 
 async function playScene(scene){
   for(const m of scene){
@@ -471,55 +585,70 @@ async function runBeats(i){
   if(i>=curLevel.beats.length){setTimeout(()=>runDebrief(),700);return;}
   const beat=curLevel.beats[i];
   if(beat.scene)await playScene(beat.scene);
-  if(beat.decide)return showDecide(beat.decide,i);
-  if(beat.timed)return showTimed(beat.timed,i);
+  if(beat.timed&&!isReview())return showTimed(beat,i);
+  const d=beat.decide||beat.timed;
+  if(d)return showDecide(d.options,beat,i,false);
   return runBeats(i+1);
 }
 function buildChoices(opts,onPick){
   [...tray.querySelectorAll('.choice,.timerbar,.timerwarn')].forEach(c=>c.remove());
   opts.forEach(op=>{const b=document.createElement('button');b.className='choice';b.textContent=op.label;b.onclick=()=>onPick(op);tray.appendChild(b);});
 }
-async function afterPick(op,i){
+async function afterPick(op,beat,i,isBack){
   tray.style.display='none';
-  await addMe(op.label.replace(/（.*?）/,''));
-  picks.push({v:op.v,w:op.w,label:op.label});
-  if(!await fb(op.v))return;
+  await addMe(op.label.replace(/（.*?）/,'')||op.label);
+  const trick=(isBack&&beat.back.trick)||beat.trick;
+  picks.push({k:op.k,t:trick,b:i,back:isBack,label:op.label});
+  if(!await fb(trick,op.k,op.now,isBack))return;
   if(op.react){await typing(tt(op.react));await addThem(op.react);await wait(450);}
-  lastMood=moodFrom(op.v);
+  if(!isBack&&op.k==='went'&&beat.back)return runBack(beat,i);
   runBeats(i+1);
 }
-async function showDecide(d,i){
+async function runBack(beat,i){
+  await wait(300);
+  addJump('還能回頭');
+  await wait(700);
+  await playScene(beat.back.scene);
+  showDecide(beat.back.options,beat,i,true);
+}
+async function showDecide(options,beat,i,isBack){
   clearTyping();
-  if(curLevel.id!=='') {await wait(400);await typing(900+Math.random()*400);await wait(150);}
+  await wait(400);await typing(900+Math.random()*400);await wait(150);
   tray.style.display='flex';
-  buildChoices(shuffle(d.options),(op)=>afterPick(op,i));
+  pr.textContent=isBack?'現在，你可以重新選':'你會怎麼回？';
+  buildChoices(shuffle(options),(op)=>afterPick(op,beat,i,isBack));
   requestAnimationFrame(()=>requestAnimationFrame(sd));
 }
-function showTimed(d,i){
+function showTimed(beat,i){
+  const d=beat.timed;
   clearTyping();
-  tray.style.display='flex';
+  tray.style.display='flex';pr.textContent='你會怎麼回？';
   const bar=document.createElement('div');bar.className='timerbar';const fill=document.createElement('div');fill.className='timerfill';bar.appendChild(fill);
   const warn=document.createElement('div');warn.className='timerwarn';warn.textContent=d.warn||'快選';
   tray.insertBefore(warn,pr.nextSibling);tray.insertBefore(bar,warn);
   let picked=false;const dur=d.seconds*1000,t0=Date.now();
   const iv=setInterval(()=>{const left=Math.max(0,1-(Date.now()-t0)/dur);fill.style.width=(left*100)+'%';if(left<=0){clearInterval(iv);if(!picked){picked=true;to();}}},80);
   function cleanup(){clearInterval(iv);[...tray.querySelectorAll('.timerbar,.timerwarn')].forEach(c=>c.remove());}
-  async function to(){tray.style.display='none';cleanup();addInner(d.timeout.msg);await wait(1400);picks.push({v:d.timeout.v,w:d.timeout.w,label:'（猶豫太久，被推著做了）'});if(!await fb(d.timeout.v,true))return;lastMood='soft';runBeats(i+1);}
-  buildChoices(shuffle(d.options),(op)=>{if(picked)return;picked=true;cleanup();afterPick(op,i);});
+  async function to(){
+    tray.style.display='none';cleanup();
+    addInner('時間到了，對方還在催…');await wait(1100);
+    picks.push({k:'mid',t:beat.trick,b:i,back:false,label:'（時間到，還沒決定）'});
+    if(!await fb(beat.trick,'mid',d.timeoutNow,false,true))return;
+    runBeats(i+1);
+  }
+  buildChoices(shuffle(d.options),(op)=>{if(picked)return;picked=true;cleanup();afterPick(op,beat,i,false);});
   requestAnimationFrame(()=>requestAnimationFrame(sd));
 }
+
+/* ---- 回饋卡：對方用了哪一招／為什麼有效／你現在還能怎麼做 ---- */
 var feedbackWait=null;
-var FEEDBACK_MS=3100;
 function endFeedback(advance){
   var w=feedbackWait;
   flash.classList.remove('show');
-  flash.onclick=null;
   if(!w)return;
   feedbackWait=null;
-  clearTimeout(w.timer);
   document.removeEventListener('keydown',w.onKey,true);
   document.removeEventListener('click',w.onClick,true);
-  flash.removeEventListener('animationend',w.onAnim);
   w.resolve(!!advance);
 }
 function presentFeedback(className,html){
@@ -527,86 +656,109 @@ function presentFeedback(className,html){
   flash.className=className;
   flash.innerHTML=html;
   return new Promise(function(resolve){
-    var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var w={resolve:resolve};
-    function finish(advance){
-      if(feedbackWait!==w)return;
-      endFeedback(advance);
-    }
+    var w={resolve:resolve,t0:Date.now()};
+    function finish(advance){if(feedbackWait!==w)return;endFeedback(advance);}
     w.onKey=function(e){
       if(e.key!=='Enter'&&e.key!==' '&&e.key!=='Spacebar')return;
       var t=e.target;
       if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable)&&t.offsetParent!==null)return;
-      e.preventDefault();
-      e.stopPropagation();
+      e.preventDefault();e.stopPropagation();
+      if(Date.now()-w.t0<600)return;
       finish(true);
     };
     w.onClick=function(e){
-      e.preventDefault();
-      e.stopPropagation();
-      finish(true);
-    };
-    w.onAnim=function(e){
-      if(e.target!==flash||e.animationName!=='fl')return;
+      var wb=e.target&&e.target.closest&&e.target.closest('.fbwhybtn');
+      if(wb){e.preventDefault();e.stopPropagation();var c=wb.closest('.fbcard');if(c)c.classList.toggle('open');return;}
+      e.preventDefault();e.stopPropagation();
+      if(Date.now()-w.t0<600)return; /* 避免連點直接跳過 */
       finish(true);
     };
     feedbackWait=w;
     document.addEventListener('keydown',w.onKey,true);
     document.addEventListener('click',w.onClick,true);
-    if(!reduce) flash.addEventListener('animationend',w.onAnim);
-    w.timer=setTimeout(function(){finish(true);}, reduce?FEEDBACK_MS:FEEDBACK_MS+500);
   });
 }
-function fb(v,isTimeout){
-  if(v==='held') return presentFeedback('flash safe show',`<div class="ic">✋</div><div class="tx">${session.mode==='review'?'這一步，你踩住了。':'你踩住了煞車。<br>最衝動的那一刻能停，最難。'}</div>`);
-  if(v==='soft') return presentFeedback('flash soft show',`<div class="ic">💭</div><div class="tx">猶豫＝半隻腳已經踏進去了。<br>他要的就是你「還在想」。</div>`);
-  return presentFeedback('flash bad show',`<div class="ic">${isTimeout?'⏱️':'🎣'}</div><div class="tx">${isTimeout?'來不及想，手先動了——<br>這正是他算準的。':'你照做了…<br>這一刻，正是他要的。'}</div>`);
+function fb(trick,k,now,isBack,isTimeout){
+  const T=TRICKS[trick];
+  let badge;
+  if(k==='saw')badge=`<div class="fbbadge saw">${isBack?'↩️ 你回頭了':'⭐ 當場看穿'}</div>`;
+  else if(isTimeout)badge=`<div class="fbbadge">⏱️ 時間到</div>`;
+  else badge=`<div class="fbbadge">🎣 對方出招</div>`;
+  const html=`<div class="fbcard">${badge}
+    <div class="fbtrick"><span class="fbic">${T.ic}</span><b>${T.n}</b>　${T.d}</div>
+    <button class="fbwhybtn" type="button">為什麼有效？</button><div class="fbwhy">${T.why}</div>
+    <div class="fbrow now"><div class="fbk">你現在還能</div><div class="fbv">${now||T.now}</div></div>
+    <div class="fbtap">點一下繼續</div></div>`;
+  return presentFeedback('flash card show',html);
 }
 
-function analyze(arr){
-  const t={};arr.forEach(p=>{if(p.w&&p.v!=='held')t[p.w]=(t[p.w]||0)+(p.v==='slip'?2:1);});
-  let top=null,mx=0;for(const k in t)if(t[k]>mx){mx=t[k];top=k;}return top;
+/* 對方哪一招對你最有效：照對方的走算 2、猶豫算 1；看穿的不算 */
+function topTrick(arr){
+  const t={},order=[];
+  arr.forEach(p=>{if(!p.t||p.k==='saw')return;if(!(p.t in t)){t[p.t]=0;order.push(p.t);}t[p.t]+=(p.k==='went'?2:1);});
+  let top=null,mx=0;order.forEach(k=>{if(t[k]>mx){mx=t[k];top=k;}});return top;
+}
+function revealHTML(L,arr){
+  const caughtHere={};arr.forEach(p=>{if(p.k==='saw')caughtHere[p.t]=true;});
+  return `<div class="reveal"><div class="lbl">揭 曉 · 這 一 關 對 方 用 了 ${L.tricks.length} 招</div>${L.tricks.map((k,ix)=>{const T=TRICKS[k];return `<div class="rvcard ${caughtHere[k]?'caught':''}" style="animation-delay:${ix*.25}s"><span class="rvic">${T.ic}</span><div><div class="rvn">${T.n}${caughtHere[k]?'<span class="star">⭐ 你看穿了</span>':''}</div><div class="rvd">${T.d}</div></div></div>`;}).join('')}</div>`;
+}
+function topHTML(top,scope){
+  if(!top)return `<div class="profilecard"><div class="lbl">${scope} · 對 方 哪 一 招 最 有 效</div><div class="wkname">這${scope==='這 一 關'?'一關':'三關'}的招，<span class="hl" style="color:var(--safe)">你都看穿了</span></div><div class="wkdesc">真的遇到，也這樣停一下。</div></div>`;
+  const T=TRICKS[top];
+  return `<div class="profilecard"><div class="lbl">${scope} · 對 方 哪 一 招 對 你 最 有 效</div><div class="wkname"><span class="fbic">${T.ic}</span>「<span class="hl">${T.n}</span>」</div><div class="wkdesc">${T.why}<br><b>你現在還能：</b>${T.now}</div><div class="wknote">說的是對方的招，不是你是哪種人。</div></div>`;
+}
+const HELP_PRACTICE=`<div class="practice"><div class="lbl">求 助 練 習</div>
+  <div class="pstep"><div class="pn">1</div><div class="pb"><b>第一句這樣說</b>（點一句說得出口的）
+    <div class="lines">
+      <button class="sayline">「有人拿照片威脅我。我很怕被罵，但我需要你先陪我。」</button>
+      <button class="sayline">「我遇到網路上的事，有點嚴重，可以跟你說嗎？」</button>
+      <button class="sayline">「你先不要生氣，聽我講完好不好？」</button>
+    </div><div class="pick" aria-live="polite"></div></div></div>
+  <div class="pstep"><div class="pn">2</div><div class="pb"><b>第一個大人沒接住，換下一個</b><br>家人、導師、輔導老師、學校社工，或打 <b>113</b>、<b>165</b>。</div></div>
+  <div class="pstep"><div class="pn">3</div><div class="pb"><b>找朋友陪你去說</b><br>朋友遇到也一樣：陪他找大人，不用替他保密。</div></div>
+</div>`;
+function bindPractice(){
+  debriefBody.querySelectorAll('.practice .sayline').forEach(b=>b.onclick=()=>{
+    debriefBody.querySelectorAll('.practice .sayline').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+    const pk=debriefBody.querySelector('.practice .pick');if(pk)pk.innerHTML='好。<b>現在想一個你會對他說的人。</b>';
+  });
+}
+function yourPicks(arr,idx){
+  const ps=arr.filter(p=>p.b===idx);if(!ps.length)return '';
+  return ps.map(p=>`<div class="yourpick">${p.back?'後來你選：':'你的選擇：'}<b>「${p.label}」</b></div>`).join('');
 }
 function runDebrief(){
-  saveResult(curLevel.id,picks);
-  const held=picks.filter(p=>p.v==='held').length,tot=picks.length;
-  const dots=picks.map(p=>`<div class="sdot ${p.v==='held'?'held':p.v==='slip'?'slip':'grey'}"></div>`).join('');
-  const wk=analyze(picks);
-  let pb;
-  if(!wk&&held===tot)pb=`<div class="profilecard"><div class="lbl">這 一 關</div><div class="wkname">你<span class="hl">每一步都踩住了煞車</span></div><div class="wkdesc">在最衝動、最急的時候還能停下來，超難，你做到了。把這個感覺記住。</div><div class="scoredots">${dots}</div><div class="scorelegend">綠＝踩住　灰＝差點　紅＝栽了</div></div>`;
-  else{const W=WEAKNESS[wk]||WEAKNESS.urge;pb=`<div class="profilecard"><div class="lbl">這 一 關 · 你 最 容 易 中 的 招</div><div class="wkname">你最容易因為「<span class="hl">${W.hl}</span>」中招</div><div class="wkdesc">${W.desc}</div><div class="scoredots">${dots}</div><div class="scorelegend">綠＝踩住　灰＝差點　紅＝栽了　（這關 ${tot} 個關卡，你踩住 ${held} 個）</div></div>`;}
-  const stHTML=curLevel.stages.map((s,idx)=>{const pk=picks[idx];const cls=pk?(pk.v==='held'?'held':pk.v==='slip'?'slip':''):'';const yp=pk?`<div class="yourpick">你的選擇：<b>「${pk.label}」</b></div>`:'';return `<div class="stage ${cls}"><div class="step">${s.step}</div><h3>${s.t}</h3>${yp}<p><span class="q">${s.q}</span><br>${s.d}</p><span class="truth">${s.truth}</span></div>`;}).join('');
+  saveResult(curLevel,picks);
+  const top=topTrick(picks);
+  const stHTML=curLevel.stages.map((s,idx)=>`<div class="stage"><div class="step">${s.step}</div><h3>${s.t}</h3>${yourPicks(picks,idx)}<p><span class="q">${s.q}</span><br>${s.d}</p><span class="truth">${s.truth}</span></div>`).join('');
   const ta=curLevel.takeaway.join('<br>');
-  debriefBody.innerHTML=`${pb}<div class="takeaway"><div class="lbl">記 住 這 句 就 好</div><div class="line">${ta}</div></div><h2>拆給你看</h2><div class="sub">${curLevel.type}<br>會心動、會衝動是正常的，<b>問題不在你有慾望，在於有人專門設計來利用它。</b></div>${stHTML}<div class="help">${HELP}</div><div class="reflect"><div class="rq"><b>想一下：</b>剛剛哪一步你差點就做了？當下你心裡在想什麼？</div><div class="rq"><b>最重要：</b>真的遇到，你會找哪個信得過的大人？<b>現在就想一個名字出來。</b></div></div><button class="btn" onclick="startLevel('${curLevel.id}')">再玩一次</button><button class="btn ghost" onclick="quitToMenu()">回訊息列表</button>`;
+  const sub=isReview()?'會心動、會慌都正常，<b>錯的是設計這一局的人。</b>':'會心動很正常，<b>問題在有人專門設計來利用它。</b>';
+  debriefBody.innerHTML=`${revealHTML(curLevel,picks)}${topHTML(top,'這 一 關')}<div class="consent"><div class="lbl">${CONSENT_LBL}</div>${curLevel.consent}</div><div class="takeaway"><div class="lbl">記 住 這 句 就 好</div><div class="line">${ta}</div></div><h2>拆給你看</h2><div class="sub">${curLevel.type}<br>${sub}</div>${stHTML}<div class="help">${HELP}</div>${HELP_PRACTICE}<button class="btn" onclick="startLevel('${curLevel.id}')">再玩一次（試試看穿更多招）</button><button class="btn ghost" onclick="quitToMenu()">回訊息列表</button>`;
+  bindPractice();
+  debrief.scrollTop=0;
   debrief.classList.add('show');
 }
 
-const TAKE_BY_WK={
-  urge:'被催「現在、馬上」的時候，<br><span class="hl">先停三秒</span>。那就是你的煞車。',
-  greed:'天上不會掉好康，<br>掉下來的<span class="hl">通常是鉤</span>。',
-  proud:'敢喊停、敢拒絕，<br>才是<span class="hl">真的強</span>。',
-  panic:'被威脅先別慌——<br>付錢只會有下一次，<span class="hl">停手、找大人</span>。'
-};
 function showSummary(){
-  const lv=activeSet.levels;let allDots=[],tally={},greyTotal=0,heldTotal=0,totN=0;
-  lv.forEach(L=>{const res=store.results[L.id]||[];res.forEach(p=>{totN++;if(p.v==='held')heldTotal++;else if(p.v==='grey')greyTotal++;if(p.w&&p.v!=='held')tally[p.w]=(tally[p.w]||0)+(p.v==='slip'?2:1);});allDots.push(res);});
-  let top=null,mx=0;for(const k in tally)if(tally[k]>mx){mx=tally[k];top=k;}
-  let head;
-  if(!top)head=`<div class="lbl">三 關 全 破 · 你 是 哪 種 人</div><div class="wkname">你<span class="hl" style="color:var(--safe)">每一關都踩住了煞車</span></div><div class="wkdesc">在又快又急的局裡，你都沒被衝動帶走。把這份冷靜記住，真的遇到才有用。</div>`;
-  else{const W=WEAKNESS[top];head=`<div class="lbl">三 關 看 下 來 · 你 最 容 易 中 的 招</div><div class="wkname">你最容易因為「<span class="hl">${W.hl}</span>」中招</div><div class="wkdesc">${W.desc}</div>`;}
-  let greyNote='';if(greyTotal>=2)greyNote=`<div class="help" style="border-color:rgba(176,176,181,.3);">你有 <b style="color:#c7c7cc">${greyTotal}</b> 次「猶豫、想談談、先給一點」——<b>那種半推半就，正是詐騙最好下手的縫。要嘛停、要嘛走，別留縫。</b></div>`;
-  const grid=allDots.map((res,li)=>{const dots=res.map(p=>`<span class="sdot ${p.v==='held'?'held':p.v==='slip'?'slip':'grey'}" style="width:12px;height:12px;border-radius:50%;display:inline-block;"></span>`).join(' ');return `<div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);"><span style="font-size:12.5px;color:#c7c7cc;flex:1;">${lv[li].title}</span><span style="display:flex;gap:5px;">${dots}</span></div>`;}).join('');
-  const finalLine=top?TAKE_BY_WK[top]:'你比你以為的，<span class="hl">更能踩住那個煞車</span>。';
-  debriefBody.innerHTML=`<div class="profilecard">${head}</div>${greyNote}<h2>你這三關的樣子</h2><div class="sub">綠＝踩住了　灰＝差點　紅＝栽了</div><div style="margin-bottom:24px;">${grid}</div><div class="takeaway"><div class="lbl">最 該 記 住 的 一 句</div><div class="line">${finalLine}</div></div><div class="help">${HELP}</div><div class="reflect"><div class="rq"><b>最後一題：</b>真的遇到，你會找哪個信得過的大人、打哪支電話？<b>現在，想出來。</b>（165 反詐騙、113）</div></div><button class="btn ghost" onclick="quitToMenu()">回訊息列表</button>`;
+  const lv=activeSet.levels;let all=[];
+  lv.forEach(L=>{(store.results[L.id]||[]).forEach(p=>all.push(p));});
+  const top=topTrick(all);
+  const backN=all.filter(p=>p.back&&p.k==='saw').length;
+  const backNote=backN?`<div class="help" style="border-color:rgba(48,209,88,.35);">你有 <b>${backN}</b> 次<b>先跟著走、後來回頭</b>。做過了，也還能停。</div>`:'';
+  const finalLine=top?TRICKS[top].take:'你比你以為的，<span class="hl">更會看穿對方的招</span>。';
+  debriefBody.innerHTML=`<h2>🗂️ 招數圖鑑</h2><div class="sub">⭐ 是你看穿或回頭的招，重玩可以收集更多。</div>${dexHTML()}${topHTML(top,'三 關 看 下 來')}${backNote}<div class="consent"><div class="lbl">${CONSENT_LBL}</div>聊過、開過鏡頭、付過錢，<b>都不等於同意後面的要求。</b>走到哪一步都還能回頭。</div><div class="takeaway"><div class="lbl">最 該 記 住 的 一 句</div><div class="line">${finalLine}</div></div><div class="help">${HELP}</div>${HELP_PRACTICE}<button class="btn ghost" onclick="quitToMenu()">回訊息列表</button>`;
+  bindPractice();
+  debrief.scrollTop=0;
   debrief.classList.add('show');
 }
 function showResults(){
   const lv=activeSet.levels;const sess=store.session||{};
   const sessLine=(sess.role||sess.unit)?`<div style="font-size:12px;color:#8e8e93;margin-bottom:14px;">使用者：${sess.role||'—'}${sess.unit?'｜'+sess.unit:''}${sess.mode?'｜'+(sess.mode==='review'?'事後回顧':'預防宣導'):''}</div>`:'';
-  let html=`<h2>第一次作答紀錄</h2><div class="sub">這是對方<b style="color:#fff">第一次自己選</b>的答案，重玩不會蓋掉。給陪伴的大人事後回顧用。</div>${sessLine}`;
-  lv.forEach(L=>{const first=store.first&&store.first[L.id];if(!first)return;const heldN=first.filter(p=>p.v==='held').length;html+=`<div class="rvlevel"><div class="rvhead">${L.title}<span class="rvscore">${heldN}/${first.length} 踩住</span></div>`;first.forEach((p,idx)=>{const st=L.stages[idx]||{};const tag=p.v==='held'?'<span class="rvtag held">踩住</span>':p.v==='slip'?'<span class="rvtag slip">栽了</span>':'<span class="rvtag grey">差點</span>';html+=`<div class="rvrow"><div class="rvq">${st.t?('〔'+st.t+'〕'):''}${st.q||''}</div><div class="rvans">${tag}<span class="rvlabel">「${p.label}」</span></div></div>`;});html+=`</div>`;});
-  html+=`<div class="help">回顧時建議的問法：不是「你為什麼選這個」，而是<b>「當下那幾秒，你腦子裡在想什麼？」</b>——讓他說，不要急著糾正。</div><button class="btn ghost" onclick="quitToMenu()">回訊息列表</button>`;
-  debriefBody.innerHTML=html;debrief.classList.add('show');
+  let html=`<h2>第一次作答紀錄</h2><div class="sub">這是對方<b style="color:#fff">第一次自己選</b>的答案，重玩不會蓋掉。給陪伴的大人事後回顧用。標籤只說明當下的反應，<b style="color:#fff">不是評價孩子</b>。</div>${sessLine}`;
+  const TAG={saw:'<span class="rvtag held">看穿</span>',mid:'<span class="rvtag grey">猶豫</span>',went:'<span class="rvtag slip">照對方的走</span>'};
+  lv.forEach(L=>{const first=store.first&&store.first[L.id];if(!first)return;const sawN=first.filter(p=>p.k==='saw').length;html+=`<div class="rvlevel"><div class="rvhead">${L.title}<span class="rvscore">看穿 ${sawN} 次</span></div>`;first.forEach(p=>{const T=TRICKS[p.t]||{};const tag=(p.back&&p.k==='saw')?'<span class="rvtag held">回頭</span>':(TAG[p.k]||'');html+=`<div class="rvrow"><div class="rvq">${p.back?'↩️ 回頭機會・':''}對方的招：${T.ic||''}${T.n||''}</div><div class="rvans">${tag}<span class="rvlabel">「${p.label}」</span></div></div>`;});html+=`</div>`;});
+  html+=`<div class="help">回顧時建議的問法：不是「你為什麼選這個」，而是<b>「當下那幾秒，你腦子裡在想什麼？」</b>——讓他說，不要急著糾正。有「回頭」的地方，記得特別點出來：<b>答應過、做過，後來停下來，一樣算數。</b></div><button class="btn ghost" onclick="quitToMenu()">回訊息列表</button>`;
+  debriefBody.innerHTML=html;debrief.scrollTop=0;debrief.classList.add('show');
 }
 </script>
 <script data-goatcounter="https://stop-dsv-tw.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
