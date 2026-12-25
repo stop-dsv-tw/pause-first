@@ -571,8 +571,10 @@ function makeRowsFocusable(){
 
 /* ---- 引擎 ---- */
 const chat=document.getElementById('chat'),msgs=document.getElementById('msgs'),tray=document.getElementById('tray'),pr=document.getElementById('pr'),flash=document.getElementById('flash'),debrief=document.getElementById('debrief'),debriefBody=document.getElementById('debriefBody'),whoEl=document.getElementById('who'),avEl=document.getElementById('av'),relEl=document.getElementById('rel');
-function startLevel(id){endFeedback(false);curLevel=activeSet.levels.find(l=>l.id===id);picks=[];whoEl.textContent=curLevel.who;avEl.textContent=curLevel.av;relEl.textContent=curLevel.rel;msgs.innerHTML='';tray.style.display='none';debrief.classList.remove('show');debrief.scrollTop=0;menu.classList.remove('active');chat.classList.add('active');runBeats(0);}
-function quitToMenu(){endFeedback(false);chat.classList.remove('active');menu.classList.add('active');debrief.classList.remove('show');renderMenu();}
+/* 每次進關或返回就換一個編號；上一關還在等的步驟看到編號不同就停住，不會混進新的一關 */
+let runToken=0;
+function startLevel(id){endFeedback(false);runToken++;curLevel=activeSet.levels.find(l=>l.id===id);picks=[];whoEl.textContent=curLevel.who;avEl.textContent=curLevel.av;relEl.textContent=curLevel.rel;msgs.innerHTML='';tray.style.display='none';debrief.classList.remove('show');debrief.scrollTop=0;menu.classList.remove('active');chat.classList.add('active');runBeats(0);}
+function quitToMenu(){endFeedback(false);runToken++;chat.classList.remove('active');menu.classList.add('active');debrief.classList.remove('show');renderMenu();}
 function sd(){msgs.scrollTop=msgs.scrollHeight;}
 function addThem(t){return new Promise(r=>{const x=document.createElement('div');x.className='row them';x.innerHTML=`<div class="bubble">${t}</div>`;msgs.appendChild(x);sd();r();});}
 function addMe(t){return new Promise(r=>{const x=document.createElement('div');x.className='row me';x.innerHTML=`<div class="bubble">${t}</div>`;msgs.appendChild(x);sd();r();});}
@@ -581,8 +583,8 @@ function addInner(t){const x=document.createElement('div');x.className='inner';x
 function addVideo(t){const x=document.createElement('div');x.className='videocard';x.innerHTML=`<div class="cam">📹</div><div class="vtxt">${t}</div>`;msgs.appendChild(x);sd();}
 function addJump(t){const x=document.createElement('div');x.className='jump';x.textContent=t;msgs.appendChild(x);sd();}
 function clearTyping(){[...msgs.querySelectorAll('.row.typing')].forEach(r=>r.remove());}
-function typing(ms){return new Promise(r=>{clearTyping();const x=document.createElement('div');x.className='row them typing';x.innerHTML='<div class="bubble"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>';msgs.appendChild(x);sd();setTimeout(()=>{x.remove();r();},ms);});}
-function wait(ms){return new Promise(r=>setTimeout(r,ms));}
+function typing(ms){const tk=runToken;return new Promise(r=>{clearTyping();const x=document.createElement('div');x.className='row them typing';x.innerHTML='<div class="bubble"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>';msgs.appendChild(x);sd();setTimeout(()=>{x.remove();if(tk===runToken)r();},ms);});}
+function wait(ms){const tk=runToken;return new Promise(r=>setTimeout(()=>{if(tk===runToken)r();},ms));}
 function tt(t){return Math.min(1400,350+(''+t).length*55);}
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 
@@ -597,7 +599,7 @@ async function playScene(scene){
   }
 }
 async function runBeats(i){
-  if(i>=curLevel.beats.length){setTimeout(()=>runDebrief(),700);return;}
+  if(i>=curLevel.beats.length){const tk=runToken;setTimeout(()=>{if(tk===runToken)runDebrief();},700);return;}
   const beat=curLevel.beats[i];
   /* 上一步沒有給錢的話，先說明這是另一種情況，免得「錢收到了」接不起來 */
   const last=picks[picks.length-1];
@@ -643,9 +645,8 @@ function showTimed(beat,i){
   tray.style.display='flex';pr.textContent='你會怎麼回？';
   const bar=document.createElement('div');bar.className='timerbar';const fill=document.createElement('div');fill.className='timerfill';bar.appendChild(fill);
   const warn=document.createElement('div');warn.className='timerwarn';warn.textContent=d.warn||'快選';
-  tray.insertBefore(warn,pr.nextSibling);tray.insertBefore(bar,warn);
-  let picked=false;const dur=d.seconds*1000,t0=Date.now();
-  const iv=setInterval(()=>{const left=Math.max(0,1-(Date.now()-t0)/dur);fill.style.width=(left*100)+'%';if(left<=0){clearInterval(iv);if(!picked){picked=true;to();}}},80);
+  let picked=false;const dur=d.seconds*1000,t0=Date.now(),tk=runToken;
+  const iv=setInterval(()=>{if(tk!==runToken){cleanup();return;}const left=Math.max(0,1-(Date.now()-t0)/dur);fill.style.width=(left*100)+'%';if(left<=0){clearInterval(iv);if(!picked){picked=true;to();}}},80);
   function cleanup(){clearInterval(iv);[...tray.querySelectorAll('.timerbar,.timerwarn')].forEach(c=>c.remove());}
   async function to(){
     tray.style.display='none';cleanup();
@@ -655,6 +656,8 @@ function showTimed(beat,i){
     runBeats(i+1);
   }
   buildChoices(shuffle(d.options),(op)=>{if(picked)return;picked=true;cleanup();afterPick(op,beat,i,false);});
+  /* buildChoices 會先清掉舊的倒數條，所以要在它之後才放上去 */
+  tray.insertBefore(warn,pr.nextSibling);tray.insertBefore(bar,warn);
   requestAnimationFrame(()=>requestAnimationFrame(sd));
 }
 
