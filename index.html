@@ -15,7 +15,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <meta name="author" content="張博鈞">
-<meta name="copyright" content="© 2026 張博鈞，僅供非營利教育宣導使用">
+<meta name="copyright" content="© 2026 張博鈞，採 CC BY-NC 4.0 授權：可自由分享與改作，需標示作者、不得商業使用。">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -46,11 +46,11 @@
   .gq{font-size:12.5px;color:var(--muted);font-weight:700;margin-bottom:7px;}
   .gateinput{width:100%;background:var(--field);border:1.5px solid #2c2c2e;border-radius:11px;padding:11px 13px;font-size:14px;color:#fff;font-family:inherit;margin-bottom:13px;}
   .gateinput:focus{outline:none;border-color:var(--safe);}
-  .gateinput::placeholder{color:#6c6c70;}
-  .credit{text-align:center;font-size:11px;color:#48484a;margin-top:14px;letter-spacing:.5px;}
+  .gateinput::placeholder{color:#8e8e93;}
+  .credit{text-align:center;font-size:11px;color:#8e8e93;margin-top:14px;letter-spacing:.5px;}
 
   /* cover */
-  #cover{height:100%;overflow-y:hidden;display:flex;flex-direction:column;justify-content:center;padding:20px 0;}
+  #cover{height:100%;overflow-y:auto;display:flex;flex-direction:column;justify-content:center;justify-content:safe center;padding:20px 0;}
   .cover{flex:0 0 auto;display:flex;flex-direction:column;justify-content:center;padding:0 26px 14px;}
   .cover .kick{font-size:11px;letter-spacing:4px;color:var(--muted);font-weight:700;margin-bottom:10px;}
   .cover h1{font-size:34px;font-weight:900;line-height:1.15;margin-bottom:14px;}
@@ -74,7 +74,7 @@
   .listhead{padding:40px 20px 14px;border-bottom:1px solid var(--line);position:relative;}
   .listhead h2{font-size:26px;font-weight:900;}
   .listhead .who{font-size:12px;color:var(--muted);margin-top:3px;}
-  .listhead .chg{position:absolute;right:18px;top:46px;background:none;border:none;color:var(--me);font-size:14px;cursor:pointer;font-family:inherit;}
+  .listhead .chg{position:absolute;right:10px;top:38px;padding:8px;background:none;border:none;color:var(--me);font-size:14px;cursor:pointer;font-family:inherit;}
   .listnote{padding:14px 20px;font-size:12.5px;color:var(--muted);line-height:1.8;border-bottom:1px solid var(--line);}
   .listnote b{color:#fff;}
   .chatrow{display:flex;align-items:center;gap:13px;padding:14px 18px;cursor:pointer;border-bottom:1px solid var(--line);transition:.12s;}
@@ -86,14 +86,14 @@
   .chatrow .tag{font-size:10px;color:var(--muted);font-weight:400;}
   .chatrow.done .ct .nm::after{content:'✓';font-size:11px;color:var(--safe);}
   .chatrow.summary{border-top:1px solid var(--line);background:#0a0a0a;}
-  .chatrow.summary.locked{opacity:.55;cursor:default;}
+  .chatrow.summary.locked{opacity:.8;cursor:default;}
   .chatrow.summary .av{background:linear-gradient(135deg,#3a2f00,#1a1500);}
 
   /* chat */
   .chat{display:none;flex-direction:column;flex:1;height:100%;min-height:0;}
   .chat.active{display:flex;}
   .chathead{display:flex;align-items:center;gap:11px;padding:34px 14px 11px;border-bottom:1px solid var(--line);background:#0a0a0a;flex-shrink:0;}
-  .chathead .bk{background:none;border:none;color:var(--me);font-size:24px;cursor:pointer;padding:0 2px;}
+  .chathead .bk{background:none;border:none;color:var(--me);font-size:24px;cursor:pointer;padding:0 10px;margin-left:-8px;min-height:36px;}
   .chathead .av{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;background:linear-gradient(135deg,#ff6aa0,#ff375f);}
   .chathead .nm{font-size:15px;font-weight:600;}
   .chathead .rel{font-size:11px;color:var(--hot);}
@@ -138,8 +138,8 @@
   .flash.bad{background:rgba(0,0,0,.82);} .flash.bad .tx{color:var(--hot);}
   .flash.soft{background:rgba(0,0,0,.82);} .flash.soft .tx{color:#c7c7cc;}
 
-  .debrief{position:absolute;inset:0;z-index:40;background:#000;display:flex;flex-direction:column;overflow-y:auto;opacity:0;pointer-events:none;transition:opacity .4s;}
-  .debrief.show{opacity:1;pointer-events:auto;}
+  .debrief{position:absolute;inset:0;z-index:40;background:#000;display:flex;flex-direction:column;overflow-y:auto;opacity:0;pointer-events:none;transition:opacity .4s,visibility .4s;visibility:hidden;}
+  .debrief.show{opacity:1;visibility:visible;pointer-events:auto;}
   .dbinner{padding:36px 22px 30px;}
   .profilecard{background:linear-gradient(160deg,#1a1416,#0e0e0e);border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:22px;}
   .profilecard .lbl{font-size:11px;letter-spacing:3px;color:var(--muted);font-weight:700;margin-bottom:14px;}
@@ -203,7 +203,7 @@
   .fbwhy{display:none;font-size:13px;color:#c7c7cc;line-height:1.6;margin:0 0 8px;}
   .fbcard.open .fbwhy{display:block;}
   .fbcard.open .fbwhybtn{display:none;}
-  .fbtap{text-align:center;font-size:11px;color:#6c6c70;margin-top:8px;}
+  .fbtap{text-align:center;font-size:11px;color:#8e8e93;margin-top:8px;}
   /* 揭曉、圖鑑、求助練習 */
   .reveal{margin-bottom:18px;}
   .reveal .lbl,.consent .lbl,.practice .lbl{font-size:11px;letter-spacing:3px;color:var(--muted);font-weight:700;margin-bottom:10px;}
@@ -233,13 +233,13 @@
   .pstep{display:flex;gap:10px;padding:8px 0;}
   .pn{width:22px;height:22px;border-radius:50%;background:rgba(48,209,88,.18);color:var(--safe);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
   .pb{font-size:13px;line-height:1.7;color:#9a9a9e;}
-  .pb a{color:#5aa0ff;text-decoration:underline;}
+  .pb a{display:inline-block;padding:4px 0;color:#5aa0ff;text-decoration:underline;}
   .pb b{color:#fff;}
   .lines{display:flex;flex-direction:column;gap:6px;margin-top:8px;}
   .sayline{background:var(--field);border:1px solid #2c2c2e;color:#e5e5ea;border-radius:12px;padding:9px 11px;font-size:13px;text-align:left;font-family:inherit;cursor:pointer;line-height:1.5;}
   .sayline.on{border-color:var(--safe);background:rgba(48,209,88,.12);color:#fff;}
   .pick{font-size:12.5px;color:var(--safe);margin-top:6px;min-height:1px;}
-  .foot{padding:18px 24px 30px;text-align:center;font-size:11px;color:#48484a;line-height:1.7;}
+  .foot{padding:18px 24px 30px;text-align:center;font-size:11px;color:#8e8e93;line-height:1.7;}
 </style>
 </head>
 <body>
@@ -269,7 +269,7 @@
           <button class="opt" data-mode="review"><span class="ic">🔁</span><span class="lb">事後回顧</span></button>
         </div>
         <div class="gq">單位（選填）</div>
-        <input type="text" id="unitInput" class="gateinput" placeholder="例如：○○單位" autocomplete="off">
+        <input type="text" id="unitInput" class="gateinput" placeholder="例如：○○單位" aria-label="單位（選填）" autocomplete="off">
       </div>
       <button class="startbtn" id="gateBtn">我了解，並會依上述原則使用</button>
       <div class="credit">© 2026 張博鈞 · CC BY-NC 4.0 ｜ 本工具為個人製作，不代表任何機關立場。</div>
@@ -307,8 +307,8 @@
 
   <!-- 對話 -->
   <div class="chat" id="chat">
-    <div class="chathead"><button class="bk" onclick="quitToMenu()">‹</button><div class="av" id="av">😏</div><div><div class="nm" id="who"></div><div class="rel" id="rel"></div></div></div>
-    <div class="msgs" id="msgs"></div>
+    <div class="chathead"><button class="bk" aria-label="返回訊息列表" onclick="quitToMenu()">‹</button><div class="av" id="av">😏</div><div><div class="nm" id="who"></div><div class="rel" id="rel"></div></div></div>
+    <div class="msgs" id="msgs" role="log" tabindex="0" aria-label="對話內容"></div>
     <div class="tray" id="tray" style="display:none;"><div class="pr" id="pr">你會怎麼回？</div></div>
   </div>
 
@@ -479,7 +479,7 @@ levels:[
        {label:'不給！這是恐嚇欸',k:'saw',react:'你以為報警有用？'},
        {label:'先給一點，他應該就會放過我吧',k:'mid',react:'才這點？不夠，再給',now:'給一點，他只會要更多。'}
      ],timeoutNow:'你還沒付。停下來，比照做好。'}},
-     {trick:'more',scene:[
+     {trick:'more',ifUnpaid:'換一種情況：如果那時候給了',scene:[
        {them:(isJr?'點數':'錢')+'收到了~但我想想，再給一次好了😏'},
        {inner:'果然…根本沒有完'}
      ],decide:{options:[
@@ -544,21 +544,37 @@ function renderMenu(){
   });
   const total=activeSet.levels.length,doneN=activeSet.levels.filter(L=>isDone(L.id)).length,left=total-doneN,unlocked=left<=0;
   const sr=document.createElement('div');sr.className='chatrow summary'+(unlocked?'':' locked');
-  sr.innerHTML=`<div class="av">${unlocked?'🗂️':'🔒'}</div><div class="ct"><div class="nm" style="color:${unlocked?'var(--gold)':'#666'}">招數圖鑑・三關總結</div><div class="pv">${unlocked?'三關都玩過了 · 看看對方哪一招對你最有效':'還差 '+left+' 關，就能解鎖'}</div></div>`;
+  sr.innerHTML=`<div class="av">${unlocked?'🗂️':'🔒'}</div><div class="ct"><div class="nm" style="color:${unlocked?'var(--gold)':'#8e8e93'}">招數圖鑑・三關總結</div><div class="pv">${unlocked?'三關都玩過了 · 看看對方哪一招對你最有效':'還差 '+left+' 關，就能解鎖'}</div></div>`;
   if(unlocked)sr.onclick=()=>showSummary();
   chatlist.appendChild(sr);
   const anyFirst=activeSet.levels.some(L=>store.first&&store.first[L.id]);
   if(anyFirst){const rv=document.createElement('div');rv.className='chatrow summary';rv.innerHTML=`<div class="av">🔎</div><div class="ct"><div class="nm" style="color:#5aa0ff">檢視結果（陪伴的大人看）</div><div class="pv">回看第一次的原始作答，不會被重玩蓋掉</div></div>`;rv.onclick=()=>showResults();chatlist.appendChild(rv);}
   const cl=document.createElement('div');cl.style.cssText='padding:16px 18px;text-align:center;';
-  cl.innerHTML=`<button style="background:none;border:none;color:#48484a;font-size:12px;cursor:pointer;font-family:inherit;text-decoration:underline;">換一個人玩 · 清除紀錄</button>`;
+  cl.innerHTML=`<button style="background:none;border:none;color:#8e8e93;font-size:12px;padding:8px;cursor:pointer;font-family:inherit;text-decoration:underline;">換一個人玩 · 清除紀錄</button>`;
   cl.querySelector('button').onclick=()=>{if(confirm('確定清除目前的作答紀錄？讓下一個人重新開始。')){clearStore();store=loadStore();renderMenu();}};
   chatlist.appendChild(cl);
+  makeRowsFocusable();
+}
+
+/* ---- 鍵盤與報讀支援：選項標示是否選取，訊息列表可用 Tab 與 Enter 操作 ---- */
+function syncPressed(){document.querySelectorAll('.opts .opt').forEach(o=>o.setAttribute('aria-pressed',o.classList.contains('on')?'true':'false'));}
+document.addEventListener('click',syncPressed);
+syncPressed();
+function makeRowsFocusable(){
+  chatlist.querySelectorAll('.chatrow').forEach(r=>{
+    r.setAttribute('role','button');
+    if(!r.onclick){r.setAttribute('aria-disabled','true');return;}
+    r.tabIndex=0;
+    r.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();r.click();}};
+  });
 }
 
 /* ---- 引擎 ---- */
 const chat=document.getElementById('chat'),msgs=document.getElementById('msgs'),tray=document.getElementById('tray'),pr=document.getElementById('pr'),flash=document.getElementById('flash'),debrief=document.getElementById('debrief'),debriefBody=document.getElementById('debriefBody'),whoEl=document.getElementById('who'),avEl=document.getElementById('av'),relEl=document.getElementById('rel');
-function startLevel(id){endFeedback(false);curLevel=activeSet.levels.find(l=>l.id===id);picks=[];whoEl.textContent=curLevel.who;avEl.textContent=curLevel.av;relEl.textContent=curLevel.rel;msgs.innerHTML='';tray.style.display='none';debrief.classList.remove('show');debrief.scrollTop=0;menu.classList.remove('active');chat.classList.add('active');runBeats(0);}
-function quitToMenu(){endFeedback(false);chat.classList.remove('active');menu.classList.add('active');debrief.classList.remove('show');renderMenu();}
+/* 每次進關或返回就換一個編號；上一關還在等的步驟看到編號不同就停住，不會混進新的一關 */
+let runToken=0;
+function startLevel(id){endFeedback(false);runToken++;curLevel=activeSet.levels.find(l=>l.id===id);picks=[];whoEl.textContent=curLevel.who;avEl.textContent=curLevel.av;relEl.textContent=curLevel.rel;msgs.innerHTML='';tray.style.display='none';debrief.classList.remove('show');debrief.scrollTop=0;menu.classList.remove('active');chat.classList.add('active');runBeats(0);}
+function quitToMenu(){endFeedback(false);runToken++;chat.classList.remove('active');menu.classList.add('active');debrief.classList.remove('show');renderMenu();}
 function sd(){msgs.scrollTop=msgs.scrollHeight;}
 function addThem(t){return new Promise(r=>{const x=document.createElement('div');x.className='row them';x.innerHTML=`<div class="bubble">${t}</div>`;msgs.appendChild(x);sd();r();});}
 function addMe(t){return new Promise(r=>{const x=document.createElement('div');x.className='row me';x.innerHTML=`<div class="bubble">${t}</div>`;msgs.appendChild(x);sd();r();});}
@@ -567,8 +583,8 @@ function addInner(t){const x=document.createElement('div');x.className='inner';x
 function addVideo(t){const x=document.createElement('div');x.className='videocard';x.innerHTML=`<div class="cam">📹</div><div class="vtxt">${t}</div>`;msgs.appendChild(x);sd();}
 function addJump(t){const x=document.createElement('div');x.className='jump';x.textContent=t;msgs.appendChild(x);sd();}
 function clearTyping(){[...msgs.querySelectorAll('.row.typing')].forEach(r=>r.remove());}
-function typing(ms){return new Promise(r=>{clearTyping();const x=document.createElement('div');x.className='row them typing';x.innerHTML='<div class="bubble"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>';msgs.appendChild(x);sd();setTimeout(()=>{x.remove();r();},ms);});}
-function wait(ms){return new Promise(r=>setTimeout(r,ms));}
+function typing(ms){const tk=runToken;return new Promise(r=>{clearTyping();const x=document.createElement('div');x.className='row them typing';x.innerHTML='<div class="bubble"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>';msgs.appendChild(x);sd();setTimeout(()=>{x.remove();if(tk===runToken)r();},ms);});}
+function wait(ms){const tk=runToken;return new Promise(r=>setTimeout(()=>{if(tk===runToken)r();},ms));}
 function tt(t){return Math.min(1400,350+(''+t).length*55);}
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 
@@ -583,8 +599,11 @@ async function playScene(scene){
   }
 }
 async function runBeats(i){
-  if(i>=curLevel.beats.length){setTimeout(()=>runDebrief(),700);return;}
+  if(i>=curLevel.beats.length){const tk=runToken;setTimeout(()=>{if(tk===runToken)runDebrief();},700);return;}
   const beat=curLevel.beats[i];
+  /* 上一步沒有給錢的話，先說明這是另一種情況，免得「錢收到了」接不起來 */
+  const last=picks[picks.length-1];
+  if(beat.ifUnpaid&&last&&(last.k==='saw'||last.timeout)){addJump(beat.ifUnpaid);await wait(1100);}
   if(beat.scene)await playScene(beat.scene);
   if(beat.timed&&!isReview())return showTimed(beat,i);
   const d=beat.decide||beat.timed;
@@ -626,18 +645,19 @@ function showTimed(beat,i){
   tray.style.display='flex';pr.textContent='你會怎麼回？';
   const bar=document.createElement('div');bar.className='timerbar';const fill=document.createElement('div');fill.className='timerfill';bar.appendChild(fill);
   const warn=document.createElement('div');warn.className='timerwarn';warn.textContent=d.warn||'快選';
-  tray.insertBefore(warn,pr.nextSibling);tray.insertBefore(bar,warn);
-  let picked=false;const dur=d.seconds*1000,t0=Date.now();
-  const iv=setInterval(()=>{const left=Math.max(0,1-(Date.now()-t0)/dur);fill.style.width=(left*100)+'%';if(left<=0){clearInterval(iv);if(!picked){picked=true;to();}}},80);
+  let picked=false;const dur=d.seconds*1000,t0=Date.now(),tk=runToken;
+  const iv=setInterval(()=>{if(tk!==runToken){cleanup();return;}const left=Math.max(0,1-(Date.now()-t0)/dur);fill.style.width=(left*100)+'%';if(left<=0){clearInterval(iv);if(!picked){picked=true;to();}}},80);
   function cleanup(){clearInterval(iv);[...tray.querySelectorAll('.timerbar,.timerwarn')].forEach(c=>c.remove());}
   async function to(){
     tray.style.display='none';cleanup();
     addInner('時間到了，對方還在催…');await wait(1100);
-    picks.push({k:'mid',t:beat.trick,b:i,back:false,label:'（時間到，還沒決定）'});
+    picks.push({k:'mid',t:beat.trick,b:i,back:false,label:'（時間到，還沒決定）',timeout:true});
     if(!await fb(beat.trick,'mid',d.timeoutNow,false,true))return;
     runBeats(i+1);
   }
   buildChoices(shuffle(d.options),(op)=>{if(picked)return;picked=true;cleanup();afterPick(op,beat,i,false);});
+  /* buildChoices 會先清掉舊的倒數條，所以要在它之後才放上去 */
+  tray.insertBefore(warn,pr.nextSibling);tray.insertBefore(bar,warn);
   requestAnimationFrame(()=>requestAnimationFrame(sd));
 }
 
@@ -756,7 +776,7 @@ function showSummary(){
 function showResults(){
   const lv=activeSet.levels;const sess=store.session||{};
   const sessLine=(sess.role||sess.unit)?`<div style="font-size:12px;color:#8e8e93;margin-bottom:14px;">使用者：${sess.role||'—'}${sess.unit?'｜'+sess.unit:''}${sess.mode?'｜'+(sess.mode==='review'?'事後回顧':'預防宣導'):''}</div>`:'';
-  let html=`<h2>第一次作答紀錄</h2><div class="sub">這是對方<b style="color:#fff">第一次自己選</b>的答案，重玩不會蓋掉。給陪伴的大人事後回顧用。標籤只說明當下的反應，<b style="color:#fff">不是評價孩子</b>。</div>${sessLine}`;
+  let html=`<h2>第一次作答紀錄</h2><div class="sub">這是孩子<b style="color:#fff">第一次自己選</b>的答案，重玩不會蓋掉。給陪伴的大人事後回顧用。標籤只說明當下的反應，<b style="color:#fff">不是評價孩子</b>。</div>${sessLine}`;
   const TAG={saw:'<span class="rvtag held">看穿</span>',mid:'<span class="rvtag grey">猶豫</span>',went:'<span class="rvtag slip">照對方的走</span>'};
   lv.forEach(L=>{const first=store.first&&store.first[L.id];if(!first)return;const sawN=first.filter(p=>p.k==='saw').length;html+=`<div class="rvlevel"><div class="rvhead">${L.title}<span class="rvscore">看穿 ${sawN} 次</span></div>`;first.forEach(p=>{const T=TRICKS[p.t]||{};const tag=(p.back&&p.k==='saw')?'<span class="rvtag held">回頭</span>':(TAG[p.k]||'');html+=`<div class="rvrow"><div class="rvq">${p.back?'↩️ 回頭機會・':''}對方的招：${T.ic||''}${T.n||''}</div><div class="rvans">${tag}<span class="rvlabel">「${p.label}」</span></div></div>`;});html+=`</div>`;});
   html+=`<div class="help">回顧時建議的問法：不是「你為什麼選這個」，而是<b>「當下那幾秒，你腦子裡在想什麼？」</b>——讓他說，不要急著糾正。有「回頭」的地方，記得特別點出來：<b>答應過、做過，後來停下來，一樣算數。</b></div><button class="btn ghost" onclick="quitToMenu()">回訊息列表</button>`;
