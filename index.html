@@ -341,7 +341,7 @@ function saveResult(L,arr){
   saveStore(store);
 }
 
-const HELP='真的遇到：<b>不再傳、不付錢、不刪對話</b>，截圖留證據。<b>傳了、付了，現在找人都還來得及。</b>';
+const helpText=()=>(isReview()?'現在可以做的：':'真的遇到：')+'<b>不再傳、不付錢、不刪對話</b>，截圖留證據。<b>傳了、付了，現在找人都還來得及。</b>';
 const CONSENT_LBL='聊 過 、 傳 過 、 答 應 過 ， 都 不 等 於 同 意';
 
 /* ---- 對方的招數（主詞是對方，不是你） ---- */
@@ -527,14 +527,14 @@ function backToSelect(){cover.style.display='flex';menu.classList.remove('active
 function caughtN(){return TRICK_ORDER.filter(t=>store.caught[t]).length;}
 function seenN(){return TRICK_ORDER.filter(t=>store.seen[t]).length;}
 function dexHTML(){
-  return `<div class="dex">${TRICK_ORDER.map(k=>{const T=TRICKS[k],c=store.caught[k],s=store.seen[k];return `<div class="dexcard ${c?'caught':s?'seen':'hid'}"><div class="dic">${s?T.ic:'❔'}</div><div class="dnm">${s?T.n:'？？？'}</div><div class="dst">${c?'⭐ 看穿':s?'已揭曉':'還沒遇到'}</div></div>`;}).join('')}</div>`;
+  return `<div class="dex">${TRICK_ORDER.map(k=>{const T=TRICKS[k],c=!isReview()&&store.caught[k],s=store.seen[k];return `<div class="dexcard ${c?'caught':s?'seen':'hid'}"><div class="dic">${s?T.ic:'❔'}</div><div class="dnm">${s?T.n:'？？？'}</div><div class="dst">${c?'⭐ 看穿':s?'已揭曉':'還沒遇到'}</div></div>`;}).join('')}</div>`;
 }
 
 const chatlist=document.getElementById('chatlist');
 function renderMenu(){
   chatlist.innerHTML='';
   const bar=document.createElement('div');bar.className='dexbar';
-  bar.innerHTML=`<span>🗂️ 招數圖鑑</span><span>已揭曉 <b>${seenN()}</b>/8　⭐ 看穿 <b>${caughtN()}</b>/8</span>`;
+  bar.innerHTML=`<span>🗂️ 招數圖鑑</span><span>已揭曉 <b>${seenN()}</b>/8${isReview()?'':`　⭐ 看穿 <b>${caughtN()}</b>/8`}</span>`;
   chatlist.appendChild(bar);
   activeSet.levels.forEach(L=>{
     const done=isDone(L.id);
@@ -682,7 +682,7 @@ function presentFeedback(className,html){
 function fb(trick,k,now,isBack,isTimeout){
   const T=TRICKS[trick];
   let badge;
-  if(k==='saw')badge=`<div class="fbbadge saw">${isBack?'↩️ 你回頭了':'⭐ 當場看穿'}</div>`;
+  if(k==='saw')badge=`<div class="fbbadge saw">${isBack?'↩️ 你回頭了':(isReview()?'🛡️ 這樣選可以':'⭐ 當場看穿')}</div>`;
   else if(isTimeout)badge=`<div class="fbbadge">⏱️ 時間到</div>`;
   else badge=`<div class="fbbadge">🎣 對方出招</div>`;
   const html=`<div class="fbcard">${badge}
@@ -700,11 +700,11 @@ function topTrick(arr){
   let top=null,mx=0;order.forEach(k=>{if(t[k]>mx){mx=t[k];top=k;}});return top;
 }
 function revealHTML(L,arr){
-  const caughtHere={};arr.forEach(p=>{if(p.k==='saw')caughtHere[p.t]=true;});
+  const caughtHere={};if(!isReview())arr.forEach(p=>{if(p.k==='saw')caughtHere[p.t]=true;});
   return `<div class="reveal"><div class="lbl">揭 曉 · 這 一 關 對 方 用 了 ${L.tricks.length} 招</div>${L.tricks.map((k,ix)=>{const T=TRICKS[k];return `<div class="rvcard ${caughtHere[k]?'caught':''}" style="animation-delay:${ix*.25}s"><span class="rvic">${T.ic}</span><div><div class="rvn">${T.n}${caughtHere[k]?'<span class="star">⭐ 你看穿了</span>':''}</div><div class="rvd">${T.d}</div></div></div>`;}).join('')}</div>`;
 }
 function topHTML(top,scope){
-  if(!top)return `<div class="profilecard"><div class="lbl">${scope} · 對 方 哪 一 招 最 有 效</div><div class="wkname">這${scope==='這 一 關'?'一關':'三關'}的招，<span class="hl" style="color:var(--safe)">你都看穿了</span></div><div class="wkdesc">真的遇到，也這樣停一下。</div></div>`;
+  if(!top)return `<div class="profilecard"><div class="lbl">${scope} · 對 方 哪 一 招 最 有 效</div><div class="wkname">這${scope==='這 一 關'?'一關':'三關'}的招，<span class="hl" style="color:var(--safe)">你都看穿了</span></div><div class="wkdesc">${isReview()?'不管那時候怎麼選，錯的都是設計這一局的人。':'真的遇到，也這樣停一下。'}</div></div>`;
   const T=TRICKS[top];
   return `<div class="profilecard"><div class="lbl">${scope} · 對 方 哪 一 招 對 你 最 有 效</div><div class="wkname"><span class="fbic">${T.ic}</span>「<span class="hl">${T.n}</span>」</div><div class="wkdesc">${T.why}<br><b>你現在還能：</b>${T.now}</div><div class="wknote">說的是對方的招，不是你是哪種人。</div></div>`;
 }
@@ -735,7 +735,7 @@ function runDebrief(){
   const stHTML=curLevel.stages.map((s,idx)=>`<div class="stage"><div class="step">${s.step}</div><h3>${s.t}</h3>${yourPicks(picks,idx)}<p><span class="q">${s.q}</span><br>${s.d}</p><span class="truth">${s.truth}</span></div>`).join('');
   const ta=curLevel.takeaway.join('<br>');
   const sub=isReview()?'會心動、會慌都正常，<b>錯的是設計這一局的人。</b>':'會心動很正常，<b>問題在有人專門設計來利用它。</b>';
-  debriefBody.innerHTML=`${revealHTML(curLevel,picks)}${topHTML(top,'這 一 關')}<div class="consent"><div class="lbl">${CONSENT_LBL}</div>${curLevel.consent}</div><div class="takeaway"><div class="lbl">記 住 這 句 就 好</div><div class="line">${ta}</div></div><h2>拆給你看</h2><div class="sub">${curLevel.type}<br>${sub}</div>${stHTML}<div class="help">${HELP}</div>${HELP_PRACTICE}<button class="btn" onclick="startLevel('${curLevel.id}')">再玩一次（試試看穿更多招）</button><button class="btn ghost" onclick="quitToMenu()">回訊息列表</button>`;
+  debriefBody.innerHTML=`${revealHTML(curLevel,picks)}${topHTML(top,'這 一 關')}<div class="consent"><div class="lbl">${CONSENT_LBL}</div>${curLevel.consent}</div><div class="takeaway"><div class="lbl">記 住 這 句 就 好</div><div class="line">${ta}</div></div><h2>拆給你看</h2><div class="sub">${curLevel.type}<br>${sub}</div>${stHTML}<div class="help">${helpText()}</div>${HELP_PRACTICE}<button class="btn" onclick="startLevel('${curLevel.id}')">${isReview()?'再看一次':'再玩一次（試試看穿更多招）'}</button><button class="btn ghost" onclick="quitToMenu()">回訊息列表</button>`;
   bindPractice();
   debrief.scrollTop=0;
   debrief.classList.add('show');
@@ -748,7 +748,7 @@ function showSummary(){
   const backN=all.filter(p=>p.back&&p.k==='saw').length;
   const backNote=backN?`<div class="help" style="border-color:rgba(48,209,88,.35);">你有 <b>${backN}</b> 次<b>先跟著走、後來回頭</b>。做過了，也還能停。</div>`:'';
   const finalLine=top?TRICKS[top].take:'你比你以為的，<span class="hl">更會看穿對方的招</span>。';
-  debriefBody.innerHTML=`<h2>🗂️ 招數圖鑑</h2><div class="sub">⭐ 是你看穿或回頭的招，重玩可以收集更多。</div>${dexHTML()}${topHTML(top,'三 關 看 下 來')}${backNote}<div class="consent"><div class="lbl">${CONSENT_LBL}</div>聊過、開過鏡頭、付過錢，<b>都不等於同意後面的要求。</b>走到哪一步都還能回頭。</div><div class="takeaway"><div class="lbl">最 該 記 住 的 一 句</div><div class="line">${finalLine}</div></div><div class="help">${HELP}</div>${HELP_PRACTICE}<button class="btn ghost" onclick="quitToMenu()">回訊息列表</button>`;
+  debriefBody.innerHTML=`<h2>🗂️ 招數圖鑑</h2><div class="sub">${isReview()?'這是對方用過的招。':'⭐ 是你看穿或回頭的招，重玩可以收集更多。'}</div>${dexHTML()}${topHTML(top,'三 關 看 下 來')}${backNote}<div class="consent"><div class="lbl">${CONSENT_LBL}</div>聊過、開過鏡頭、付過錢，<b>都不等於同意後面的要求。</b>走到哪一步都還能回頭。</div><div class="takeaway"><div class="lbl">最 該 記 住 的 一 句</div><div class="line">${finalLine}</div></div><div class="help">${helpText()}</div>${HELP_PRACTICE}<button class="btn ghost" onclick="quitToMenu()">回訊息列表</button>`;
   bindPractice();
   debrief.scrollTop=0;
   debrief.classList.add('show');
